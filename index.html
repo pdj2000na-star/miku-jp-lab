@@ -178,6 +178,76 @@
 <meta name="theme-color" content="#121A24">
 <link rel="apple-touch-icon" href="icon.png">
 <meta name="mobile-web-app-capable" content="yes">
+<style>
+  html, body { overflow-x: clip !important; }
+  .yt-embed-card {
+    position: -webkit-sticky;
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: #0F1724;
+    border: 1.5px solid rgba(57, 197, 187, 0.45);
+    border-radius: 16px;
+    padding: 10px;
+    margin: 10px 0 12px;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.28);
+  }
+  .yt-frame-wrap {
+    position: relative;
+    width: 100%;
+    padding-top: 56.25%;
+    border-radius: 12px;
+    overflow: hidden;
+    background: #000;
+  }
+  .yt-frame-wrap iframe, .yt-frame-wrap > div {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    border: 0;
+  }
+  .yt-ctrl-row {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-top: 9px;
+  }
+  .yt-speeds {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 6px;
+    width: 100%;
+  }
+  .yt-transport {
+    display: grid;
+    grid-template-columns: 1fr 1.25fr 1fr;
+    gap: 7px;
+    width: 100%;
+  }
+  .yt-btn-sm {
+    min-height: 36px;
+    padding: 0 6px;
+    border-radius: 10px;
+    border: 1px solid rgba(57, 197, 187, 0.45);
+    background: #182336;
+    color: #E5F7F5;
+    font-size: 12px;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+  }
+  .yt-btn-sm.active {
+    background: #39C5BB;
+    color: #06201E;
+    border-color: #39C5BB;
+  }
+  .yt-btn-sm.primary-play {
+    background: rgba(57,197,187,0.20);
+    border-color: rgba(57,197,187,0.65);
+    color: #9BF5EE;
+  }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -213,7 +283,25 @@
     <button class="tab" data-tab="review" type="button">복습장</button>
   </div>
 
-  <div id="panelStudy">
+  <div class="yt-embed-card" id="ytEmbedCard">
+  <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
+  <div class="yt-ctrl-row">
+    <div class="yt-speeds" aria-label="영상 배속">
+      <button class="yt-btn-sm" data-ytspeed="0.5" type="button">0.5x</button>
+      <button class="yt-btn-sm" data-ytspeed="0.75" type="button">0.75x</button>
+      <button class="yt-btn-sm active" data-ytspeed="1" type="button">1.0x</button>
+      <button class="yt-btn-sm" data-ytspeed="1.25" type="button">1.25x</button>
+      <button class="yt-btn-sm" data-ytspeed="1.5" type="button">1.5x</button>
+    </div>
+    <div class="yt-transport" aria-label="영상 이동 및 재생">
+      <button class="yt-btn-sm" id="ytBack2" type="button">↺ 2초</button>
+      <button class="yt-btn-sm primary-play" id="ytTogglePlay" type="button">⏯ 재생/정지</button>
+      <button class="yt-btn-sm" id="ytFwd2" type="button">2초 ↻</button>
+    </div>
+    <button class="yt-btn-sm active" id="ytLoopSeg" type="button" style="width:100%;">🔁 선택 문장 구간 반복 ON</button>
+  </div>
+</div>
+<div id="panelStudy">
     <div class="controls-row">
       <button class="mini-btn" id="btnAll" type="button">▶ 전체 연속 듣기</button>
       <button class="mini-btn on" id="togPron" type="button">한글 발음 ON</button>
@@ -283,6 +371,7 @@ function renderProgress() {
 }
 
 function playLine(line, rate = 1.0, keepQueue = false) {
+  if (!keepQueue && typeof syncYtToKey === 'function' && line) syncYtToKey(line.id);
   if (!keepQueue) seqQueue = [];
   playingId = line.id;
   audio.src = line.audio;
@@ -378,6 +467,104 @@ document.querySelectorAll('.tab').forEach(btn => {
 
 renderCards();
 renderQuiz();
+</script>
+<script src="https://www.youtube.com/iframe_api"></script>
+<script>
+let ytPlayer = null;
+let ytReady = false;
+let ytLoopOn = true;
+let ytActiveSeg = null;
+let ytLoopTimer = null;
+const YT_SEGS = {1:[25,34],2:[34,42],3:[42,50],4:[50,59],5:[60,72],6:[72,82],7:[82,95],8:[95,112]};
+
+function stopCardAudio() {
+  try { if (typeof audio !== 'undefined' && audio) audio.pause(); if (typeof seqQueue !== 'undefined') seqQueue = []; } catch (e) {}
+}
+
+function startYtLoopWatch() {
+  stopYtLoopWatch();
+  ytLoopTimer = setInterval(() => {
+    if (!ytLoopOn || !ytActiveSeg || !ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
+    if (ytPlayer.getPlayerState() !== 1) return;
+    const t = ytPlayer.getCurrentTime();
+    if (t >= ytActiveSeg[1]) ytPlayer.seekTo(ytActiveSeg[0], true);
+  }, 150);
+}
+
+function stopYtLoopWatch() {
+  if (ytLoopTimer) { clearInterval(ytLoopTimer); ytLoopTimer = null; }
+}
+
+function onYouTubeIframeAPIReady() {
+  ytPlayer = new YT.Player("ytPlayer", {
+    videoId: "-M4sAQYi6r4",
+    playerVars: { playsinline: 1, rel: 0, modestbranding: 1, start: 0 },
+    events: {
+      onReady: () => { ytReady = true; },
+      onStateChange: (ev) => {
+        if (ev.data === 1) {
+          stopCardAudio();
+          startYtLoopWatch();
+        } else if (ev.data === 2 || ev.data === 0) {
+          stopYtLoopWatch();
+        }
+      }
+    }
+  });
+}
+
+function syncYtToKey(key) {
+  if (!ytReady || !ytPlayer) return;
+  const seg = YT_SEGS[key];
+  if (!seg) return;
+  ytActiveSeg = seg;
+  try {
+    ytPlayer.seekTo(seg[0], true);
+    ytPlayer.pauseVideo();
+  } catch (e) {}
+  const lb = document.getElementById("ytLoopSeg");
+  if (lb) lb.textContent = ytLoopOn ? `🔁 선택 문장 구간 반복 ON (${seg[0]}s~${seg[1]}s)` : "🔁 선택 문장 구간 반복 OFF";
+}
+
+document.querySelectorAll("[data-ytspeed]").forEach(btn => {
+  btn.addEventListener("click", () => {
+    const r = Number(btn.dataset.ytspeed);
+    document.querySelectorAll("[data-ytspeed]").forEach(b => b.classList.toggle("active", b === btn));
+    if (ytReady && ytPlayer && ytPlayer.setPlaybackRate) ytPlayer.setPlaybackRate(r);
+  });
+});
+document.getElementById("ytBack2").addEventListener("click", () => {
+  if (ytReady && ytPlayer && ytPlayer.getCurrentTime) {
+    ytPlayer.seekTo(Math.max(0, ytPlayer.getCurrentTime() - 2), true);
+  }
+});
+document.getElementById("ytFwd2").addEventListener("click", () => {
+  if (ytReady && ytPlayer && ytPlayer.getCurrentTime) {
+    const dur = (ytPlayer.getDuration && ytPlayer.getDuration()) || 99999;
+    ytPlayer.seekTo(Math.min(dur, ytPlayer.getCurrentTime() + 2), true);
+  }
+});
+document.getElementById("ytTogglePlay").addEventListener("click", () => {
+  if (!ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
+  if (ytPlayer.getPlayerState() === 1) {
+    ytPlayer.pauseVideo();
+  } else {
+    stopCardAudio();
+    if (ytLoopOn && ytActiveSeg) {
+      const t = ytPlayer.getCurrentTime ? ytPlayer.getCurrentTime() : 0;
+      if (t < ytActiveSeg[0] - 0.3 || t >= ytActiveSeg[1]) ytPlayer.seekTo(ytActiveSeg[0], true);
+    }
+    ytPlayer.playVideo();
+  }
+});
+document.getElementById("ytLoopSeg").addEventListener("click", () => {
+  ytLoopOn = !ytLoopOn;
+  const lb = document.getElementById("ytLoopSeg");
+  lb.classList.toggle("active", ytLoopOn);
+  lb.textContent = ytLoopOn
+    ? (ytActiveSeg ? `🔁 선택 문장 구간 반복 ON (${ytActiveSeg[0]}s~${ytActiveSeg[1]}s)` : "🔁 선택 문장 구간 반복 ON")
+    : "🔁 선택 문장 구간 반복 OFF";
+});
 </script>
 </body>
 </html>
