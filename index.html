@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>미쿠 일본어 랩</title>
+<style>
+  :root {
+    --bg: #121A24;
+    --bg2: #182330;
+    --card: #1F2D3D;
+    --card-border: #2C4157;
+    --mint: #39C5BB;
+    --mint-soft: rgba(57, 197, 187, 0.16);
+    --mint-bright: #6EE6DD;
+    --pink: #F06292;
+    --pink-soft: rgba(240, 98, 146, 0.16);
+    --text: #EEF7F7;
+    --sub: #9BB3C4;
+    --ok: #4ADE80;
+    --bad: #FB7185;
+  }
+  * { box-sizing: border-box; -webkit-tap-highlight-color: transparent; }
+  html, body { margin: 0; padding: 0; background: var(--bg); color: var(--text); font-family: 'Pretendard', system-ui, sans-serif; }
+  body {
+    min-height: 100vh;
+    padding: 18px 16px calc(32px + env(safe-area-inset-bottom));
+    background:
+      radial-gradient(circle at 12% 4%, rgba(57,197,187,.16), transparent 36%),
+      radial-gradient(circle at 92% 10%, rgba(240,98,146,.12), transparent 32%),
+      var(--bg);
+  }
+  .wrap { max-width: 720px; margin: 0 auto; }
+
+  .hero {
+    background: linear-gradient(135deg, #1B2B3A 0%, #152534 100%);
+    border: 1px solid rgba(57,197,187,.42);
+    border-radius: 22px;
+    padding: 18px 18px 16px;
+    position: relative;
+    overflow: hidden;
+  }
+  .hero::after {
+    content: "01";
+    position: absolute;
+    right: 14px;
+    top: -6px;
+    font-family: 'Barlow Condensed', sans-serif;
+    font-size: 72px;
+    font-weight: 700;
+    color: rgba(57,197,187,.09);
+    pointer-events: none;
+  }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .badge {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--mint-soft); color: var(--mint-bright);
+    border: 1px solid rgba(57,197,187,.4);
+    border-radius: 999px; padding: 4px 10px; font-size: 12px; font-weight: 700;
+  }
+  .badge.anime { background: var(--pink-soft); color: #FFA3C2; border-color: rgba(240,98,146,.42); }
+  h1 {
+    margin: 10px 0 4px;
+    font-family: 'Do Hyeon', 'Pretendard', sans-serif;
+    font-size: 28px; letter-spacing: 0.3px; color: #fff;
+  }
+  .sub { margin: 0; font-size: 13.5px; color: var(--sub); line-height: 1.5; }
+  .source-row { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+  .mv-link {
+    display: inline-flex; align-items: center; gap: 6px;
+    background: var(--mint); color: #0B1B1D; font-weight: 800; font-size: 13.5px;
+    padding: 9px 14px; border-radius: 12px; text-decoration: none;
+  }
+  .mv-link:active { transform: scale(.97); }
+  .meta-pill { font-size: 12px; color: var(--sub); background: var(--bg2); border: 1px solid var(--card-border); padding: 6px 10px; border-radius: 10px; }
+
+  .progress-card {
+    margin-top: 14px; background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 14px 16px;
+    display: flex; align-items: center; justify-content: space-between; gap: 14px; flex-wrap: wrap;
+  }
+  .prog-left { flex: 1; min-width: 180px; }
+  .prog-label { font-size: 12.5px; color: var(--sub); margin-bottom: 8px; display: flex; justify-content: space-between; }
+  .prog-label b { color: var(--mint-bright); }
+  .bar { height: 9px; background: var(--bg); border-radius: 999px; overflow: hidden; }
+  .bar-fill { height: 100%; width: 0%; background: linear-gradient(90deg, var(--mint), var(--pink)); border-radius: 999px; transition: width .25s ease; }
+  .chips { display: flex; gap: 6px; }
+  .chip {
+    min-width: 24px; height: 24px; border-radius: 8px;
+    background: var(--bg2); border: 1px solid var(--card-border);
+    color: var(--sub); font-size: 11px; font-weight: 700;
+    display: grid; place-items: center;
+  }
+  .chip.on { background: var(--mint); color: #082022; border-color: var(--mint); }
+
+  .tabs { display: flex; gap: 8px; margin: 16px 0 12px; }
+  .tab {
+    flex: 1; min-height: 44px; border-radius: 14px;
+    border: 1px solid var(--card-border); background: var(--card);
+    color: var(--sub); font-size: 14px; font-weight: 700; cursor: pointer;
+  }
+  .tab.active { background: var(--mint); color: #092023; border-color: var(--mint); }
+
+  .day-strip { display: flex; gap: 8px; margin: 14px 0 4px; overflow-x: auto; padding-bottom: 2px; }
+  .day-btn {
+    min-height: 40px; padding: 0 14px; border-radius: 12px; white-space: nowrap;
+    border: 1px solid var(--card-border); background: var(--bg2); color: var(--sub);
+    font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .day-btn.active { border-color: var(--mint); color: var(--mint-bright); background: var(--mint-soft); }
+
+  .controls-row { display: flex; gap: 8px; margin-bottom: 12px; flex-wrap: wrap; }
+  .mini-btn {
+    min-height: 40px; padding: 0 12px; border-radius: 11px;
+    border: 1px solid var(--card-border); background: var(--bg2);
+    color: var(--text); font-size: 13px; font-weight: 600; cursor: pointer;
+  }
+  .mini-btn.on { border-color: var(--pink); color: #FFC0D6; background: var(--pink-soft); }
+
+  .card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 15px 15px 13px; margin-bottom: 12px;
+    transition: border-color .2s;
+  }
+  .card.done { border-color: rgba(57,197,187,.65); }
+  .card.playing { border-color: var(--pink); box-shadow: 0 0 0 1px rgba(240,98,146,.35); }
+  .card-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 8px; }
+  .num { font-family: 'JetBrains Mono', monospace; font-size: 12px; color: var(--mint-bright); font-weight: 700; }
+  .tag { font-size: 11.5px; color: #FFC0D6; background: var(--pink-soft); padding: 3px 8px; border-radius: 999px; }
+  .jp { font-size: 22px; font-weight: 700; line-height: 1.9; color: #fff; margin: 2px 0 4px; }
+  .jp ruby { ruby-position: over; }
+  .jp rt { font-size: 0.52em; font-weight: 600; color: var(--mint-bright); letter-spacing: 0; }
+  .ko-pron { font-size: 13.5px; color: var(--sub); margin-top: 2px; }
+  .meaning { font-size: 15px; font-weight: 600; color: #E8F1F5; margin-top: 8px; }
+  .note {
+    margin-top: 8px; padding: 9px 11px; border-radius: 12px;
+    background: var(--bg2); font-size: 12.8px; line-height: 1.5; color: #B8CEDC;
+  }
+  .btn-row { display: flex; gap: 7px; margin-top: 12px; flex-wrap: wrap; }
+  .act-btn {
+    flex: 1; min-width: 72px; min-height: 44px; border-radius: 12px;
+    border: 1px solid var(--card-border); background: var(--bg2);
+    color: var(--text); font-size: 13px; font-weight: 700; cursor: pointer;
+  }
+  .act-btn.play { background: var(--mint); color: #082022; border-color: var(--mint); }
+  .act-btn.done-on { background: rgba(74,222,128,.16); color: #86EFAC; border-color: rgba(74,222,128,.55); }
+  .act-btn.bm-on { background: var(--pink-soft); color: #FFA3C2; border-color: rgba(240,98,146,.55); }
+  .act-btn:active { transform: scale(.97); }
+
+  .quiz-card {
+    background: var(--card); border: 1px solid var(--card-border);
+    border-radius: 18px; padding: 16px; margin-bottom: 12px;
+  }
+  .q-title { font-size: 15.5px; font-weight: 700; color: #fff; margin: 0 0 12px; line-height: 1.45; }
+  .q-opt {
+    width: 100%; text-align: left; min-height: 46px; padding: 10px 14px; margin-bottom: 8px;
+    border-radius: 12px; border: 1px solid var(--card-border); background: var(--bg2);
+    color: var(--text); font-size: 14px; font-weight: 600; cursor: pointer;
+  }
+  .q-opt.correct { border-color: var(--ok); background: rgba(74,222,128,.16); color: #BBF7D0; }
+  .q-opt.wrong { border-color: var(--bad); background: rgba(251,113,133,.16); color: #FECDD3; }
+  .q-msg { font-size: 13px; color: var(--mint-bright); margin-top: 4px; min-height: 18px; }
+
+  .next-box {
+    margin-top: 18px; background: var(--bg2); border: 1px dashed rgba(57,197,187,.45);
+    border-radius: 16px; padding: 14px; text-align: center;
+  }
+  .next-box p { margin: 0 0 10px; font-size: 13px; color: var(--sub); line-height: 1.5; }
+  .next-link {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-height: 44px; padding: 0 18px; border-radius: 12px;
+    background: var(--pink); color: #fff; font-weight: 700; font-size: 13.5px; text-decoration: none;
+  }
+  .hidden { display: none !important; }
+  .empty { text-align: center; padding: 28px 16px; color: var(--sub); font-size: 14px; background: var(--card); border-radius: 16px; border: 1px solid var(--card-border); }
+</style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#121A24">
+<link rel="apple-touch-icon" href="icon.png">
+<meta name="mobile-web-app-capable" content="yes">
+</head>
+<body>
+<div class="wrap">
+  <div class="hero">
+    <div class="hero-top">
+      <span class="badge">♪ DAY 01 · SONG 편</span>
+      <span style="font-size:12px;color:var(--sub);font-family:'JetBrains Mono',monospace;">MIKU JP LAB</span>
+    </div>
+    <h1>미쿠 일본어 랩</h1>
+    <p class="sub">노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 1 곡: <b>ハロ／ハワユ (Hello / How are you)</b> · 나노우 feat. 初音ミク</p>
+    <div class="source-row">
+      <a class="mv-link" id="src01" href="https://www.youtube.com/watch?v=-M4sAQYi6r4">▶ 원곡 MV 보기 (YouTube)</a>
+      <span class="meta-pill">공식 교재 Miku dé Nihongo 수록곡</span>
+    </div>
+  </div>
+
+  <div class="day-strip">
+    <button class="day-btn active" type="button">DAY 01 · 노래 (ハロ／ハワユ)</button>
+    <button class="day-btn" type="button" disabled style="opacity:.5;">DAY 02 · 미니 애니 (예정)</button>
+  </div>
+
+  <div class="progress-card">
+    <div class="prog-left">
+      <div class="prog-label"><span>오늘 8문장 진행률</span><b id="progText">0 / 8 완료</b></div>
+      <div class="bar"><div class="bar-fill" id="barFill"></div></div>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+
+  <div class="tabs">
+    <button class="tab active" data-tab="study" type="button">8문장 학습</button>
+    <button class="tab" data-tab="quiz" type="button">퀴즈 (4)</button>
+    <button class="tab" data-tab="review" type="button">복습장</button>
+  </div>
+
+  <div id="panelStudy">
+    <div class="controls-row">
+      <button class="mini-btn" id="btnAll" type="button">▶ 전체 연속 듣기</button>
+      <button class="mini-btn on" id="togPron" type="button">한글 발음 ON</button>
+      <button class="mini-btn on" id="togKo" type="button">해석 ON</button>
+    </div>
+    <div id="cardList"></div>
+  </div>
+
+  <div id="panelQuiz" class="hidden">
+    <div id="quizList"></div>
+  </div>
+
+  <div id="panelReview" class="hidden">
+    <div id="reviewList"></div>
+  </div>
+
+  <div class="next-box">
+    <p>다음 <b>DAY 02</b>는 공식 미니 애니(<b>ぷちセカ</b> 또는 <b>あはれ！名作くん 63화</b>)의 실제 대사 8문장으로 이어져요!</p>
+    <a class="next-link" href="prompt:미쿠 일본어 랩 DAY 2 공식 미니 애니 8문장도 만들어 줘!">DAY 2 미니 애니 부탁하기</a>
+  </div>
+</div>
+
+<audio id="player" preload="none"></audio>
+<script>
+const LINES = [
+  { id: 1, audio: 'audio/d1_01.mp3', tag: '〜て 연결', jp: '<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて、<ruby>小<rt>ちい</rt></ruby>さく<ruby>呟<rt>つぶや</rt></ruby>いた', pron: '마도오 아케테, 치이사쿠 츠부야이타', ko: '창문을 열고 작게 중얼거렸어', note: '開ける(열다) → 開けて(열고). 동작 두 개를 순서대로 이을 때 쓰는 가장 기본적인 て형이에요.' },
+  { id: 2, audio: 'audio/d1_02.mp3', tag: '誰も〜ない', jp: '<ruby>誰<rt>だれ</rt></ruby>もいない、<ruby>部屋<rt>へや</rt></ruby>で<ruby>一人<rt>ひとり</rt></ruby>', pron: '다레모 이나이, 헤야데 히토리', ko: '아무도 없는 방에서 혼자', note: '誰も + 부정형(いない) = "아무도 없다". 일상 회화에서 정말 자주 쓰이는 패턴이에요.' },
+  { id: 3, audio: 'audio/d1_03.mp3', tag: '〜が来た', jp: '<ruby>朝<rt>あさ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たよ、<ruby>土砂降<rt>どしゃぶ</rt></ruby>りの<ruby>朝<rt>あさ</rt></ruby>が', pron: '아사가 키타요, 도샤부리노 아사가', ko: '아침이 왔어, 억수같이 쏟아지는 아침이', note: '土砂降り(どしゃぶり)는 비가 양동이로 붓듯 "억수같이 쏟아짐"을 뜻하는 재미있는 표현이에요.' },
+  { id: 4, audio: 'audio/d1_04.mp3', tag: '〜になった', jp: 'もう<ruby>口癖<rt>くちぐせ</rt></ruby>になった「まぁいっか」', pron: '모오 쿠치구세니 낫타 "마아 잇카"', ko: '이제 말버릇이 돼 버린 "뭐 어때"', note: '口癖(말버릇) + になる(이 되다). "まぁいっか"는 친구 사이에서 가볍게 넘길 때 자주 써요.' },
+  { id: 5, audio: 'audio/d1_05.mp3', tag: '어휘', jp: '<ruby>昨日<rt>きのう</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>が、ふと<ruby>頭<rt>あたま</rt></ruby>を<ruby>過<rt>よぎ</rt></ruby>る', pron: '키노오노 코토바가, 후토 아타마오 요기루', ko: '어제의 말이 문득 머리를 스쳐 가', note: 'ふと(문득), 頭を過る(머리를 스치다). 일기나 소설·가사에 자주 나오는 감성 표현이에요.' },
+  { id: 6, audio: 'audio/d1_06.mp3', tag: '〜たくない', jp: '<ruby>誰<rt>だれ</rt></ruby>にも<ruby>会<rt>あ</rt></ruby>いたくないのですか', pron: '다레니모 아이타쿠나이노데스카', ko: '아무도 만나고 싶지 않은 건가요?', note: '会いたい(만나고 싶다)의 부정형 会いたくない(만나고 싶지 않다) + 〜のですか(〜인 건가요?).' },
+  { id: 7, audio: 'audio/d1_07.mp3', tag: '기초 질문', jp: 'それ<ruby>本当<rt>ほんとう</rt></ruby>ですか', pron: '소레 혼토오데스카', ko: '그거 정말인가요?', note: '짧지만 실전 활용도 100%! 반말로는 "それ本当？(소레 혼토?)"라고 해요.' },
+  { id: 8, audio: 'audio/d1_08.mp3', tag: '〜たくなった', jp: '<ruby>少<rt>すこ</rt></ruby>し<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>きたくなりました', pron: '스코시 코에가 키키타쿠 나리마시타', ko: '조금 목소리가 듣고 싶어졌어요', note: '聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌습니다). 〜たくなる는 "〜하고 싶어지다"!' }
+];
+
+const QUIZ = [
+  { q: '"誰もいない"의 뜻은?', opts: ['모두가 있다', '아무도 없다', '혼자가 아니다'], ans: 1, exp: '誰も + 부정형(いない) = 아무도 없다!' },
+  { q: '"まぁいっか"를 우리말로 가장 자연스럽게 옮기면?', opts: ['뭐 어때 / 됐어', '정말 화나', '미안해'], ans: 0, exp: '가볍게 넘기며 쓰는 말버릇 표현이에요.' },
+  { q: '친한 친구한테 "그거 정말이야?"라고 묻고 싶을 땐?', opts: ['それ本当ですか', 'それ本当？', '誰にも会いたい'], ans: 1, exp: '정중형은 それ本当ですか, 반말은 それ本当？!' },
+  { q: '"조금 목소리가 듣고 싶어졌어요"에 들어간 표현은?', opts: ['聞きたくなりました', '窓を開けて', '口癖になった'], ans: 0, exp: '聞く(듣다) → 聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌어요).' }
+];
+
+const K_DONE = 'miku_d1_done';
+const K_BM = 'miku_d1_bm';
+const K_QUIZ = 'miku_d1_quiz';
+
+let doneSet = new Set(JSON.parse(localStorage.getItem(K_DONE) || '[]'));
+let bmSet = new Set(JSON.parse(localStorage.getItem(K_BM) || '[]'));
+let quizAns = JSON.parse(localStorage.getItem(K_QUIZ) || '{}');
+let showPron = localStorage.getItem('miku_show_pron') !== '0';
+let showKo = true;
+let playingId = null, seqQueue = [];
+const audio = document.getElementById('player');
+
+function save() {
+  localStorage.setItem(K_DONE, JSON.stringify([...doneSet]));
+  localStorage.setItem(K_BM, JSON.stringify([...bmSet]));
+  localStorage.setItem(K_QUIZ, JSON.stringify(quizAns));
+}
+
+function renderProgress() {
+  const n = doneSet.size;
+  document.getElementById('progText').textContent = `${n} / ${LINES.length} 완료`;
+  document.getElementById('barFill').style.width = `${(n / LINES.length) * 100}%`;
+  const chips = document.getElementById('chips');
+  chips.innerHTML = LINES.map(l => `<span class="chip ${doneSet.has(l.id) ? 'on' : ''}">${l.id}</span>`).join('');
+}
+
+function playLine(line, rate = 1.0, keepQueue = false) {
+  if (!keepQueue) seqQueue = [];
+  playingId = line.id;
+  audio.src = line.audio;
+  audio.playbackRate = rate;
+  audio.play().catch(() => {});
+  renderCards();
+}
+
+audio.addEventListener('ended', () => {
+  if (seqQueue.length) {
+    const next = seqQueue.shift();
+    setTimeout(() => playLine(next, 1.0, true), 380);
+  } else {
+    playingId = null;
+    renderCards();
+  }
+});
+
+function cardHTML(l) {
+  const done = doneSet.has(l.id);
+  const bm = bmSet.has(l.id);
+  const playing = playingId === l.id;
+  return `
+    <div class="card ${done ? 'done' : ''} ${playing ? 'playing' : ''}">
+      <div class="card-head">
+        <span class="num">TRACK 0${l.id}</span>
+        <span class="tag">${l.tag}</span>
+      </div>
+      <div class="jp">${l.jp}</div>
+      ${showPron ? `<div class="ko-pron">${l.pron}</div>` : ''}
+      ${showKo ? `<div class="meaning">${l.ko}</div>` : ''}
+      <div class="note">${l.note}</div>
+      <div class="btn-row">
+        <button class="act-btn play" type="button" onclick="onPlay(${l.id},1.0)">♪ 듣기</button>
+        <button class="act-btn" type="button" onclick="onPlay(${l.id},0.75)">0.75x</button>
+        <button class="act-btn ${bm ? 'bm-on' : ''}" type="button" onclick="onBm(${l.id})">${bm ? '★ 복습' : '☆ 복습'}</button>
+        <button class="act-btn ${done ? 'done-on' : ''}" type="button" onclick="onDone(${l.id})">${done ? '✓ 완료' : '○ 완료'}</button>
+      </div>
+    </div>`;
+}
+
+function renderCards() {
+  document.getElementById('cardList').innerHTML = LINES.map(cardHTML).join('');
+  const rev = LINES.filter(l => bmSet.has(l.id));
+  document.getElementById('reviewList').innerHTML = rev.length
+    ? rev.map(cardHTML).join('')
+    : '<div class="empty">아직 복습장에 담은 문장이 없어요.<br>어려운 문장에서 <b>☆ 복습</b>을 눌러 모아 보세요!</div>';
+  renderProgress();
+}
+
+function renderQuiz() {
+  document.getElementById('quizList').innerHTML = QUIZ.map((item, qi) => {
+    const picked = quizAns[qi];
+    const opts = item.opts.map((o, oi) => {
+      let cls = 'q-opt';
+      if (picked !== undefined) {
+        if (oi === item.ans) cls += ' correct';
+        else if (oi === picked) cls += ' wrong';
+      }
+      return `<button class="${cls}" type="button" onclick="onQuiz(${qi},${oi})">${o}</button>`;
+    }).join('');
+    const msg = picked !== undefined ? (picked === item.ans ? `정답! ${item.exp}` : `아쉬워요! ${item.exp}`) : '';
+    return `<div class="quiz-card"><p class="q-title">Q${qi+1}. ${item.q}</p>${opts}<div class="q-msg">${msg}</div></div>`;
+  }).join('');
+}
+
+window.onPlay = (id, rate) => { const l = LINES.find(x => x.id === id); if (l) playLine(l, rate); };
+window.onDone = (id) => { doneSet.has(id) ? doneSet.delete(id) : doneSet.add(id); save(); renderCards(); };
+window.onBm = (id) => { bmSet.has(id) ? bmSet.delete(id) : bmSet.add(id); save(); renderCards(); };
+window.onQuiz = (qi, oi) => { quizAns[qi] = oi; save(); renderQuiz(); };
+
+document.getElementById('btnAll').onclick = () => {
+  seqQueue = LINES.slice(1);
+  playLine(LINES[0], 1.0, true);
+};
+const pronBtn = document.getElementById('togPron');
+pronBtn.classList.toggle('on', showPron);
+pronBtn.textContent = `한글 발음 ${showPron?'ON':'OFF'}`;
+pronBtn.onclick = (e) => { showPron = !showPron; localStorage.setItem('miku_show_pron', showPron?'1':'0'); e.target.classList.toggle('on', showPron); e.target.textContent = `한글 발음 ${showPron?'ON':'OFF'}`; renderCards(); };
+document.getElementById('togKo').onclick = (e) => { showKo = !showKo; e.target.classList.toggle('on', showKo); e.target.textContent = `해석 ${showKo?'ON':'OFF'}`; renderCards(); };
+
+document.querySelectorAll('.tab').forEach(btn => {
+  btn.onclick = () => {
+    document.querySelectorAll('.tab').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    const t = btn.dataset.tab;
+    document.getElementById('panelStudy').classList.toggle('hidden', t !== 'study');
+    document.getElementById('panelQuiz').classList.toggle('hidden', t !== 'quiz');
+    document.getElementById('panelReview').classList.toggle('hidden', t !== 'review');
+    if (t === 'quiz') renderQuiz();
+  };
+});
+
+renderCards();
+renderQuiz();
+</script>
+</body>
+</html>

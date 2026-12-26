@@ -1,0 +1,13 @@
+{
+  "name": "미쿠 일본어 랩",
+  "short_name": "미쿠일본어",
+  "description": "노래·미니 애니 번갈아 배우는 중학생 초급 8문장",
+  "start_url": "./index.html",
+  "display": "standalone",
+  "background_color": "#121A24",
+  "theme_color": "#121A24",
+  "icons": [
+    {"src": "icon.png", "sizes": "192x192", "type": "image/png"},
+    {"src": "icon-512.png", "sizes": "512x512", "type": "image/png"}
+  ]
+}
