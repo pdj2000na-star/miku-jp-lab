@@ -180,6 +180,11 @@
 .ep-dd-sel{flex:1;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(57,197,187,.45);background:#0f2033;color:#e6fffa;font-size:13px;font-weight:700;font-family:inherit;outline:none}
 
 .hidden{display:none!important}
+
+.footer-yt-row{display:flex;justify-content:center;margin-bottom:8px}
+.footer-yt-link{display:inline-flex;align-items:center;justify-content:center;padding:9px 14px;border-radius:10px;border:1px solid rgba(57,197,187,.45);background:rgba(13,27,42,.85);color:#8ff5ec;text-decoration:none;font-size:13px;font-weight:700}
+.footer-yt-link.hidden{display:none!important}
+
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#121A24">
@@ -266,8 +271,6 @@
     <h1>미쿠 일본어 랩</h1>
     <p class="sub">노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 1 곡: <b>ハロ／ハワユ (Hello / How are you)</b> · 나노우 feat. 初音ミク</p>
     <div class="source-row">
-      <a class="mv-link hidden" id="src01" href="https://www.youtube.com/watch?v=-M4sAQYi6r4">▶ 원곡 MV 보기 (YouTube)</a>
-      <a class="mv-link" id="src02" href="https://www.youtube.com/watch?v=bDy4u3oB8cg">▶ 공식 미니 애니 보기 (YouTube)</a>
       <span class="meta-pill">공식 교재 Miku dé Nihongo 수록곡</span>
     </div>
   </div>
@@ -331,7 +334,11 @@
 
   <div class="next-box">
     <p>다음 <b>DAY 02</b>는 공식 미니 애니(<b>ぷちセカ</b> 또는 <b>あはれ！名作くん 63화</b>)의 실제 대사 8문장으로 이어져요!</p>
-    <a class="next-link" href="prompt:미쿠 일본어 랩 DAY 2 공식 미니 애니 8문장도 만들어 줘!">DAY 2 미니 애니 부탁하기</a>
+    <div class="footer-yt-row">
+      <a class="footer-yt-link hidden" id="src01" href="https://www.youtube.com/watch?v=-M4sAQYi6r4" target="_blank" rel="noopener">유튜브에서 보기</a>
+      <a class="footer-yt-link" id="src02" href="https://www.youtube.com/watch?v=bDy4u3oB8cg" target="_blank" rel="noopener">유튜브에서 보기</a>
+    </div>
+    <a class="next-link" href="prompt:미쿠 일본어 랩 다음 회차(DAY 3 노래 편)도 만들어 줘!">다음 회차 부탁하기</a>
   </div>
 </div>
 
