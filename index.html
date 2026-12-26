@@ -173,6 +173,13 @@
   }
   .hidden { display: none !important; }
   .empty { text-align: center; padding: 28px 16px; color: var(--sub); font-size: 14px; background: var(--card); border-radius: 16px; border: 1px solid var(--card-border); }
+
+.ep-dd-bar{display:flex;align-items:center;gap:6px;margin:0 0 12px}
+.ep-dd-nav{width:38px;height:38px;flex:0 0 38px;border-radius:10px;border:1px solid rgba(57,197,187,.45);background:rgba(13,27,42,.9);color:#e6fffa;font-size:14px;font-weight:700;cursor:pointer}
+.ep-dd-nav:disabled{opacity:.35;cursor:default}
+.ep-dd-sel{flex:1;min-width:0;height:38px;padding:0 12px;border-radius:10px;border:1px solid rgba(57,197,187,.45);background:#0f2033;color:#e6fffa;font-size:13px;font-weight:700;font-family:inherit;outline:none}
+
+.hidden{display:none!important}
 </style>
 <link rel="manifest" href="manifest.json">
 <meta name="theme-color" content="#121A24">
@@ -259,14 +266,18 @@
     <h1>미쿠 일본어 랩</h1>
     <p class="sub">노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 1 곡: <b>ハロ／ハワユ (Hello / How are you)</b> · 나노우 feat. 初音ミク</p>
     <div class="source-row">
-      <a class="mv-link" id="src01" href="https://www.youtube.com/watch?v=-M4sAQYi6r4">▶ 원곡 MV 보기 (YouTube)</a>
+      <a class="mv-link hidden" id="src01" href="https://www.youtube.com/watch?v=-M4sAQYi6r4">▶ 원곡 MV 보기 (YouTube)</a>
+      <a class="mv-link" id="src02" href="https://www.youtube.com/watch?v=bDy4u3oB8cg">▶ 공식 미니 애니 보기 (YouTube)</a>
       <span class="meta-pill">공식 교재 Miku dé Nihongo 수록곡</span>
     </div>
   </div>
 
   <div class="day-strip">
-    <button class="day-btn active" type="button">DAY 01 · 노래 (ハロ／ハワユ)</button>
-    <button class="day-btn" type="button" disabled style="opacity:.5;">DAY 02 · 미니 애니 (예정)</button>
+        <div class="ep-dd-bar" id="daySwitcher">
+      <button class="ep-dd-nav" id="btnPrevDay" type="button" aria-label="이전 회차">◀</button>
+      <select class="ep-dd-sel" id="daySelect" aria-label="회차 선택"></select>
+      <button class="ep-dd-nav" id="btnNextDay" type="button" aria-label="다음 회차">▶</button>
+    </div>
   </div>
 
   <div class="progress-card">
@@ -326,7 +337,7 @@
 
 <audio id="player" preload="none"></audio>
 <script>
-const LINES = [
+const MIKU_D1_LINES = [
   { id: 1, audio: 'audio/d1_01.mp3', tag: '〜て 연결', jp: '<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて、<ruby>小<rt>ちい</rt></ruby>さく<ruby>呟<rt>つぶや</rt></ruby>いた', pron: '마도오 아케테, 치이사쿠 츠부야이타', ko: '창문을 열고 작게 중얼거렸어', note: '開ける(열다) → 開けて(열고). 동작 두 개를 순서대로 이을 때 쓰는 가장 기본적인 て형이에요.' },
   { id: 2, audio: 'audio/d1_02.mp3', tag: '誰も〜ない', jp: '<ruby>誰<rt>だれ</rt></ruby>もいない、<ruby>部屋<rt>へや</rt></ruby>で<ruby>一人<rt>ひとり</rt></ruby>', pron: '다레모 이나이, 헤야데 히토리', ko: '아무도 없는 방에서 혼자', note: '誰も + 부정형(いない) = "아무도 없다". 일상 회화에서 정말 자주 쓰이는 패턴이에요.' },
   { id: 3, audio: 'audio/d1_03.mp3', tag: '〜が来た', jp: '<ruby>朝<rt>あさ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たよ、<ruby>土砂降<rt>どしゃぶ</rt></ruby>りの<ruby>朝<rt>あさ</rt></ruby>が', pron: '아사가 키타요, 도샤부리노 아사가', ko: '아침이 왔어, 억수같이 쏟아지는 아침이', note: '土砂降り(どしゃぶり)는 비가 양동이로 붓듯 "억수같이 쏟아짐"을 뜻하는 재미있는 표현이에요.' },
@@ -337,13 +348,15 @@ const LINES = [
   { id: 8, audio: 'audio/d1_08.mp3', tag: '〜たくなった', jp: '<ruby>少<rt>すこ</rt></ruby>し<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>きたくなりました', pron: '스코시 코에가 키키타쿠 나리마시타', ko: '조금 목소리가 듣고 싶어졌어요', note: '聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌습니다). 〜たくなる는 "〜하고 싶어지다"!' }
 ];
 
-const QUIZ = [
+const LINES = MIKU_D1_LINES.slice();
+const MIKU_D1_QUIZ = [
   { q: '"誰もいない"의 뜻은?', opts: ['모두가 있다', '아무도 없다', '혼자가 아니다'], ans: 1, exp: '誰も + 부정형(いない) = 아무도 없다!' },
   { q: '"まぁいっか"를 우리말로 가장 자연스럽게 옮기면?', opts: ['뭐 어때 / 됐어', '정말 화나', '미안해'], ans: 0, exp: '가볍게 넘기며 쓰는 말버릇 표현이에요.' },
   { q: '친한 친구한테 "그거 정말이야?"라고 묻고 싶을 땐?', opts: ['それ本当ですか', 'それ本当？', '誰にも会いたい'], ans: 1, exp: '정중형은 それ本当ですか, 반말은 それ本当？!' },
   { q: '"조금 목소리가 듣고 싶어졌어요"에 들어간 표현은?', opts: ['聞きたくなりました', '窓を開けて', '口癖になった'], ans: 0, exp: '聞く(듣다) → 聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌어요).' }
 ];
 
+const QUIZ = MIKU_D1_QUIZ.slice();
 const K_DONE = 'miku_d1_done';
 const K_BM = 'miku_d1_bm';
 const K_QUIZ = 'miku_d1_quiz';
@@ -357,9 +370,10 @@ let playingId = null, seqQueue = [];
 const audio = document.getElementById('player');
 
 function save() {
-  localStorage.setItem(K_DONE, JSON.stringify([...doneSet]));
-  localStorage.setItem(K_BM, JSON.stringify([...bmSet]));
-  localStorage.setItem(K_QUIZ, JSON.stringify(quizAns));
+  const ks = window.__mikuSaveKeys || [K_DONE, K_BM, K_QUIZ];
+  localStorage.setItem(ks[0], JSON.stringify([...doneSet]));
+  localStorage.setItem(ks[1], JSON.stringify([...bmSet]));
+  localStorage.setItem(ks[2], JSON.stringify(quizAns));
 }
 
 function renderProgress() {
@@ -467,6 +481,88 @@ document.querySelectorAll('.tab').forEach(btn => {
 
 renderCards();
 renderQuiz();
+
+const MIKU_DAYS = [
+  {
+    key: "d1",
+    label: "DAY 01 · 노래 (ハロ／ハワユ)",
+    badge: "♪ DAY 01 · SONG 편",
+    sub: "노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 1 곡: <b>ハロ／ハワユ (Hello / How are you)</b> · ナノウ feat. 初音ミク",
+    videoId: "-M4sAQYi6r4",
+    kDone: "miku_d1_done", kBm: "miku_d1_bm", kQuiz: "miku_d1_quiz",
+    segs: {1:[25,34],2:[34,42],3:[42,50],4:[50,59],5:[60,72],6:[72,82],7:[82,95],8:[95,112]},
+    lines: MIKU_D1_LINES,
+    quiz: MIKU_D1_QUIZ
+  },
+  {
+    key: "d2",
+    label: "DAY 02 · 애니 (あはれ！名作くん 63話)",
+    badge: "🎬 DAY 02 · ANIME 편",
+    sub: "노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 2 애니: <b>あはれ！名作くん 63話「初音ミク」</b> · Eテレ 공식",
+    videoId: "bDy4u3oB8cg",
+    kDone: "miku_d2_done", kBm: "miku_d2_bm", kQuiz: "miku_d2_quiz",
+    segs: {1:[43,46],2:[53,59],3:[59,63],4:[63,67],5:[67,71],6:[82,86],7:[87,94],8:[174,177]},
+    lines: [
+      { id: 1, audio: 'audio/d2_01.mp3', tag: '물론 알지', jp: 'もちろん<ruby>知<rt>し</rt></ruby>ってるよ！', pron: '모치론 싯테루요!', ko: '물론 알지!', note: 'もちろん(물론) + 知ってる(알고 있어). 친구가 "누구 알아?" 하고 물을 때 바로 튀어나오는 초급 핵심 문장!' },
+      { id: 2, audio: 'audio/d2_02.mp3', tag: '자기소개', jp: 'えーっ！<ruby>初音<rt>はつね</rt></ruby>ミクです。', pron: '에엣! 하츠네 미쿠데스.', ko: '엣! 하츠네 미쿠입니다.', note: '자기소개의 기본형 「〜です」. 의외로 엉뚱하고 딱딱한 미쿠의 첫인사가 웃음 포인트예요!' },
+      { id: 3, audio: 'audio/d2_03.mp3', tag: '本物', jp: 'おお、これが<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>初音<rt>はつね</rt></ruby>ミク！', pron: '오오, 코레가 혼모노노 하츠네 미쿠!', ko: '오오, 이게 진짜 하츠네 미쿠!', note: '本物(ほんもの) = 진짜, 실물. 반대말은 偽物(にせもの, 가짜)!' },
+      { id: 4, audio: 'audio/d2_04.mp3', tag: '말투', jp: 'なんかしゃべりがかたいね。', pron: '난카 샤베리가 카타이네.', ko: '왠지 말투가 딱딱하네.', note: 'しゃべり(말투·말솜씨) + かたい(딱딱하다/경직되다). なんか(왠지)는 회화에서 정말 많이 써요.' },
+      { id: 5, audio: 'audio/d2_05.mp3', tag: '부탁', jp: 'イメージで<ruby>頼<rt>たの</rt></ruby>むよ！', pron: '이메-지데 타노무요!', ko: '이미지에 맞게 부탁해!', note: '頼む(たのむ) = 부탁하다. 정중하게는 お願いします, 친한 사이엔 頼むよ!' },
+      { id: 6, audio: 'audio/d2_06.mp3', tag: '반전', jp: '<ruby>愛<rt>あい</rt></ruby>してるぞ！', pron: '아이시테루조!', ko: '사랑한다!', note: 'ぞ는 거칠거나 남자다운 말끝. 귀여운 미쿠가 갑자기 ぞ를 써서 다들 빵 터지는 명대사예요.' },
+      { id: 7, audio: 'audio/d2_07.mp3', tag: '의심', jp: 'あれ、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>初音<rt>はつね</rt></ruby>ミクかね？', pron: '아레, 혼토오니 하츠네 미쿠카네?', ko: '어라, 정말 하츠네 미쿠 맞나?', note: '〜かね는 "~일까나?" 하고 고개를 갸웃거리며 묻는 자연스러운 말투예요.' },
+      { id: 8, audio: 'audio/d2_08.mp3', tag: '엔딩', jp: 'めでたし、めでたし！', pron: '메데타시, 메데타시!', ko: '해피엔딩, 해피엔딩!', note: '옛날이야기나 만화가 기분 좋게 끝날 때 항상 붙이는 마무리 관용구예요!' }
+    ],
+    quiz: [
+      { q: '"もちろん知ってるよ！"의 뜻은?', opts: ['전혀 몰라!', '물론 알지!', '조금만 알아'], ans: 1, exp: 'もちろん = 물론! 知ってる = 알고 있어.' },
+      { q: '"本物の初音ミク"의 "本物" 반대말은?', opts: ['偽物(가짜)', '小物(소품)', '買い物(쇼핑)'], ans: 0, exp: '本物(진짜) ↔ 偽物(가짜)!' },
+      { q: '친근하게 "부탁해!"라고 말할 때는?', opts: ['頼むよ！', 'かたいね', 'めでたし'], ans: 0, exp: '頼む(たのむ) = 부탁하다.' },
+      { q: '이야기가 기분 좋게 끝날 때 쓰는 말은?', opts: ['えーっ！', 'めでたし、めでたし！', 'あれ？'], ans: 1, exp: '동화·애니 단골 엔딩 멘트예요!' }
+    ]
+  }
+];
+let currentMikuIdx = MIKU_DAYS.length - 1;
+const mikuSelect = document.getElementById("daySelect");
+const mikuPrev = document.getElementById("btnPrevDay");
+const mikuNext = document.getElementById("btnNextDay");
+
+function applyMikuDay(idx) {
+  currentMikuIdx = Math.max(0, Math.min(MIKU_DAYS.length - 1, idx));
+  const d = MIKU_DAYS[currentMikuIdx];
+  const badge = document.querySelector(".badge"); if (badge) badge.textContent = d.badge;
+  const sub = document.querySelector(".sub"); if (sub) sub.innerHTML = d.sub;
+  const l1 = document.getElementById("src01"), l2 = document.getElementById("src02");
+  if (l1) l1.classList.toggle("hidden", d.key !== "d1");
+  if (l2) l2.classList.toggle("hidden", d.key !== "d2");
+  LINES.length = 0; d.lines.forEach(x => LINES.push(x));
+  QUIZ.length = 0; d.quiz.forEach(x => QUIZ.push(x));
+  doneSet = new Set(JSON.parse(localStorage.getItem(d.kDone) || '[]'));
+  bmSet = new Set(JSON.parse(localStorage.getItem(d.kBm) || '[]'));
+  quizAns = JSON.parse(localStorage.getItem(d.kQuiz) || '{}');
+  window.__mikuSaveKeys = [d.kDone, d.kBm, d.kQuiz];
+  if (typeof renderProgress === "function") renderProgress();
+  if (typeof renderCards === "function") renderCards();
+  if (typeof renderQuiz === "function") renderQuiz();
+  if (typeof renderReview === "function") renderReview();
+  mikuSelect.innerHTML = "";
+  for (let i = MIKU_DAYS.length - 1; i >= 0; i--) {
+    const o = document.createElement("option");
+    o.value = String(i); o.textContent = MIKU_DAYS[i].label;
+    if (i === currentMikuIdx) o.selected = true;
+    mikuSelect.appendChild(o);
+  }
+  mikuPrev.disabled = currentMikuIdx <= 0;
+  mikuNext.disabled = currentMikuIdx >= MIKU_DAYS.length - 1;
+  if (typeof YT_SEGS === "object") { for (const k in d.segs) YT_SEGS[k] = d.segs[k]; }
+  if (typeof ytReady !== "undefined" && ytReady && ytPlayer && ytPlayer.cueVideoById) {
+    ytActiveSeg = null;
+    ytPlayer.cueVideoById({ videoId: d.videoId, startSeconds: 0 });
+  }
+}
+mikuSelect.addEventListener("change", () => applyMikuDay(Number(mikuSelect.value)));
+mikuPrev.addEventListener("click", () => applyMikuDay(currentMikuIdx - 1));
+mikuNext.addEventListener("click", () => applyMikuDay(currentMikuIdx + 1));
+
+applyMikuDay(MIKU_DAYS.length - 1);
 </script>
 <script src="https://www.youtube.com/iframe_api"></script>
 <script>
@@ -475,7 +571,7 @@ let ytReady = false;
 let ytLoopOn = true;
 let ytActiveSeg = null;
 let ytLoopTimer = null;
-const YT_SEGS = {1:[25,34],2:[34,42],3:[42,50],4:[50,59],5:[60,72],6:[72,82],7:[82,95],8:[95,112]};
+const YT_SEGS = {1:[43,46],2:[53,59],3:[59,63],4:[63,67],5:[67,71],6:[82,86],7:[87,94],8:[174,177]};
 
 function stopCardAudio() {
   try { if (typeof audio !== 'undefined' && audio) audio.pause(); if (typeof seqQueue !== 'undefined') seqQueue = []; } catch (e) {}
@@ -497,7 +593,7 @@ function stopYtLoopWatch() {
 
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player("ytPlayer", {
-    videoId: "-M4sAQYi6r4",
+    videoId: "bDy4u3oB8cg",
     playerVars: { playsinline: 1, rel: 0, modestbranding: 1, start: 0 },
     events: {
       onReady: () => { ytReady = true; },
