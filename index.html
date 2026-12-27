@@ -364,6 +364,41 @@
 .lec-exi span { color: #9eb4ac; font-size: 11.5px; text-align: right; }
 
 </style>
+<style id="ux-20261227">
+  /* #1 회차 선택 줄: 좁은 화면 가로 넘침 방지 */
+  .day-strip { overflow-x: hidden; }
+  .day-strip > .ep-dd-bar { flex: 1 1 auto; width: 100%; min-width: 0; max-width: 100%; margin: 0; }
+  .ep-dd-bar { display:flex; align-items:center; gap:6px; min-width:0; max-width:100%; }
+  .ep-dd-nav { width:36px; flex:0 0 36px; padding:0; }
+  .ep-dd-sel { flex:1 1 0; width:0; min-width:0; max-width:100%; text-overflow:ellipsis; overflow:hidden; white-space:nowrap; }
+  @media (max-width: 360px) {
+    .ep-dd-nav { width:30px; flex-basis:30px; }
+    .ep-dd-sel { padding:0 8px; font-size:12px; }
+  }
+  /* #4 영상 접기/펼치기 */
+  .yt-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; }
+  .yt-head-title { font-size:12px; font-weight:800; color:#9BF5EE; }
+  .yt-fold-btn { border:1px solid rgba(57,197,187,.5); background:#182336; color:#E5F7F5; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
+  .yt-embed-card.collapsed .yt-frame-wrap, .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
+  .yt-embed-card.collapsed .yt-head { margin-bottom:0; }
+  /* #14 싱크 문장 강조 + 자동 스크롤 여백 */
+  .card { scroll-margin-top: var(--yt-scroll-off, 300px); }
+  .card.yt-sync-active { border-color:#39c5bb !important; background:#1A3047; box-shadow:0 0 0 2px rgba(57,197,187,.32); }
+  /* #9 진행률 번호 칩 버튼 */
+  button.up-chip { font-family:inherit; cursor:pointer; -webkit-appearance:none; appearance:none; }
+  button.up-chip:active { transform:scale(.94); }
+  /* #10 문장별 난이도 배지 */
+  .card-meta { display:inline-flex; align-items:center; gap:6px; flex-wrap:wrap; justify-content:flex-end; min-width:0; }
+  .lv-badge { display:inline-flex; align-items:center; justify-content:center; font-size:10.5px; font-weight:800; line-height:1.3; padding:2px 6px; border-radius:999px; background:rgba(255,255,255,.07); color:#B7C3D1; border:1px solid rgba(255,255,255,.18); letter-spacing:.2px; }
+  /* YouGlish 더 많은 활용 보기 칩 (학습창 문장 카드 전용) */
+  .yg-row { display:flex; justify-content:flex-end; margin:8px 0 2px; }
+  .yg-chip { display:inline-flex; align-items:center; gap:5px; text-decoration:none; font-size:12px; font-weight:800; color:#9BD8FF; background:rgba(59,130,246,.14); border:1.5px solid rgba(125,211,252,.5); padding:5px 11px; border-radius:999px; max-width:100%; }
+  .yg-chip:active { background:rgba(59,130,246,.28); }
+  /* #8 미니 강의 글자 줄 간격 */
+  .lec-bx, .lec-exi, .lec-jp, .lec-box.tip { line-height:2.0 !important; }
+  /* 미니 강의 오디오 컨트롤러 상단 고정 */
+  .lec-player { position:-webkit-sticky; position:sticky; top:calc(var(--lecHdrH, 44px) - 14px); z-index:4; box-shadow:0 8px 14px rgba(0,0,0,.35); }
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -375,7 +410,7 @@
     <h1>미쿠 일본어 랩</h1>
     <p class="sub">노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 1 곡: <b>ハロ／ハワユ (Hello / How are you)</b> · 나노우 feat. 初音ミク</p>
     <div class="source-row">
-      <span class="meta-pill">공식 교재 Miku dé Nihongo 수록곡</span>
+      <span class="meta-pill" id="dayMetaPill">원곡 가사 · 8문장</span>
     </div>
   </div>
 
@@ -399,6 +434,7 @@
   </div>
 
   <div class="yt-embed-card" id="ytEmbedCard">
+  <div class="yt-head"><span class="yt-head-title">▶ 원본 영상 플레이어</span><button class="yt-fold-btn" id="ytFoldBtn" type="button" aria-expanded="true">접기 ▲</button></div>
   <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
   <div class="yt-ctrl-row">
     <div class="yt-speeds" aria-label="영상 배속">
@@ -450,21 +486,21 @@
 <audio id="player" preload="none"></audio>
 <script>
 const MIKU_D1_LINES = [
-  { id: 1, audio: 'audio/d1_01.mp3', tag: '〜て 연결', jp: '<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて、<ruby>小<rt>ちい</rt></ruby>さく<ruby>呟<rt>つぶや</rt></ruby>いた', pron: '마도오 아케테, 치이사쿠 츠부야이타', ko: '창문을 열고 작게 중얼거렸어', note: '開ける(열다) → 開けて(열고). 동작 두 개를 순서대로 이을 때 쓰는 가장 기본적인 て형이에요.' },
-  { id: 2, audio: 'audio/d1_02.mp3', tag: '誰も〜ない', jp: '<ruby>誰<rt>だれ</rt></ruby>もいない、<ruby>部屋<rt>へや</rt></ruby>で<ruby>一人<rt>ひとり</rt></ruby>', pron: '다레모 이나이, 헤야데 히토리', ko: '아무도 없는 방에서 혼자', note: '誰も + 부정형(いない) = "아무도 없다". 일상 회화에서 정말 자주 쓰이는 패턴이에요.' },
-  { id: 3, audio: 'audio/d1_03.mp3', tag: '〜が来た', jp: '<ruby>朝<rt>あさ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たよ、<ruby>土砂降<rt>どしゃぶ</rt></ruby>りの<ruby>朝<rt>あさ</rt></ruby>が', pron: '아사가 키타요, 도샤부리노 아사가', ko: '아침이 왔어, 억수같이 쏟아지는 아침이', note: '土砂降り(どしゃぶり)는 비가 양동이로 붓듯 "억수같이 쏟아짐"을 뜻하는 재미있는 표현이에요.' },
-  { id: 4, audio: 'audio/d1_04.mp3', tag: '〜になった', jp: 'もう<ruby>口癖<rt>くちぐせ</rt></ruby>になった「まぁいっか」', pron: '모오 쿠치구세니 낫타 "마아 잇카"', ko: '이제 말버릇이 돼 버린 "뭐 어때"', note: '口癖(말버릇) + になる(이 되다). "まぁいっか"는 친구 사이에서 가볍게 넘길 때 자주 써요.' },
-  { id: 5, audio: 'audio/d1_05.mp3', tag: '어휘', jp: '<ruby>昨日<rt>きのう</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>が、ふと<ruby>頭<rt>あたま</rt></ruby>を<ruby>過<rt>よぎ</rt></ruby>る', pron: '키노오노 코토바가, 후토 아타마오 요기루', ko: '어제의 말이 문득 머리를 스쳐 가', note: 'ふと(문득), 頭を過る(머리를 스치다). 일기나 소설·가사에 자주 나오는 감성 표현이에요.' },
-  { id: 6, audio: 'audio/d1_06.mp3', tag: '〜たくない', jp: '<ruby>誰<rt>だれ</rt></ruby>にも<ruby>会<rt>あ</rt></ruby>いたくないのですか', pron: '다레니모 아이타쿠나이노데스카', ko: '아무도 만나고 싶지 않은 건가요?', note: '会いたい(만나고 싶다)의 부정형 会いたくない(만나고 싶지 않다) + 〜のですか(〜인 건가요?).' },
-  { id: 7, audio: 'audio/d1_07.mp3', tag: '기초 질문', jp: 'それ<ruby>本当<rt>ほんとう</rt></ruby>ですか', pron: '소레 혼토오데스카', ko: '그거 정말인가요?', note: '짧지만 실전 활용도 100%! 반말로는 "それ本当？(소레 혼토?)"라고 해요.' },
-  { id: 8, audio: 'audio/d1_08.mp3', tag: '〜たくなった', jp: '<ruby>少<rt>すこ</rt></ruby>し<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>きたくなりました', pron: '스코시 코에가 키키타쿠 나리마시타', ko: '조금 목소리가 듣고 싶어졌어요', note: '聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌습니다). 〜たくなる는 "〜하고 싶어지다"!' }
+  { id: 1, audio: 'audio/d1_01.mp3', lv: 'N4', yg: '窓を開けて', tag: '〜て 연결', jp: '<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて、<ruby>小<rt>ちい</rt></ruby>さく<ruby>呟<rt>つぶや</rt></ruby>いた', pron: '마도오 아케테, 치이사쿠 츠부야이타', ko: '창문을 열고 작게 중얼거렸어', note: '開ける(열다) → 開けて(열고). 동작 두 개를 순서대로 이을 때 쓰는 가장 기본적인 て형이에요.' },
+  { id: 2, audio: 'audio/d1_02.mp3', lv: 'N4', yg: '誰もいない', tag: '誰も〜ない', jp: '<ruby>誰<rt>だれ</rt></ruby>もいない、<ruby>部屋<rt>へや</rt></ruby>で<ruby>一人<rt>ひとり</rt></ruby>', pron: '다레모 이나이, 헤야데 히토리', ko: '아무도 없는 방에서 혼자', note: '誰も + 부정형(いない) = "아무도 없다". 일상 회화에서 정말 자주 쓰이는 패턴이에요.' },
+  { id: 3, audio: 'audio/d1_03.mp3', lv: 'N4', yg: '朝が来た', tag: '〜が来た', jp: '<ruby>朝<rt>あさ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たよ、<ruby>土砂降<rt>どしゃぶ</rt></ruby>りの<ruby>朝<rt>あさ</rt></ruby>が', pron: '아사가 키타요, 도샤부리노 아사가', ko: '아침이 왔어, 억수같이 쏟아지는 아침이', note: '土砂降り(どしゃぶり)는 비가 양동이로 붓듯 "억수같이 쏟아짐"을 뜻하는 재미있는 표현이에요.' },
+  { id: 4, audio: 'audio/d1_04.mp3', lv: 'N4', yg: '口癖になった', tag: '〜になった', jp: 'もう<ruby>口癖<rt>くちぐせ</rt></ruby>になった「まぁいっか」', pron: '모- 쿠치구세니 낫타 "마아 잇카"', ko: '이제 말버릇이 돼 버린 "뭐 어때"', note: '口癖(말버릇) + になる(이 되다). "まぁいっか"는 친구 사이에서 가볍게 넘길 때 자주 써요.' },
+  { id: 5, audio: 'audio/d1_05.mp3', lv: 'N3', yg: '頭を過る', tag: '頭を過る', jp: '<ruby>昨日<rt>きのう</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>が、ふと<ruby>頭<rt>あたま</rt></ruby>を<ruby>過<rt>よぎ</rt></ruby>る', pron: '키노-노 코토바가, 후토 아타마오 요기루', ko: '어제의 말이 문득 머리를 스쳐 가', note: 'ふと(문득), 頭を過る(머리를 스치다). 일기나 소설·가사에 자주 나오는 감성 표현이에요.' },
+  { id: 6, audio: 'audio/d1_06.mp3', lv: 'N4', yg: '会いたくない', tag: '〜たくない', jp: '<ruby>誰<rt>だれ</rt></ruby>にも<ruby>会<rt>あ</rt></ruby>いたくないのですか', pron: '다레니모 아이타쿠나이노데스카', ko: '아무도 만나고 싶지 않은 건가요?', note: '会いたい(만나고 싶다)의 부정형 会いたくない(만나고 싶지 않다) + 〜のですか(〜인 건가요?).' },
+  { id: 7, audio: 'audio/d1_07.mp3', lv: 'N5', yg: '本当ですか', tag: '本当ですか', jp: 'それ<ruby>本当<rt>ほんとう</rt></ruby>ですか', pron: '소레 혼토-데스카', ko: '그거 정말인가요?', note: '짧지만 실전 활용도 100%! 반말로는 "それ本当？(소레 혼토?)"라고 해요.' },
+  { id: 8, audio: 'audio/d1_08.mp3', lv: 'N4', yg: '聞きたくなりました', tag: '〜たくなった', jp: '<ruby>少<rt>すこ</rt></ruby>し<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>きたくなりました', pron: '스코시 코에가 키키타쿠 나리마시타', ko: '조금 목소리가 듣고 싶어졌어요', note: '聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌습니다). 〜たくなる는 "〜하고 싶어지다"!' }
 ];
 
 const LINES = MIKU_D1_LINES.slice();
 const MIKU_D1_QUIZ = [
   { q: '"誰もいない"의 뜻은?', opts: ['모두가 있다', '아무도 없다', '혼자가 아니다'], ans: 1, exp: '誰も + 부정형(いない) = 아무도 없다!' },
   { q: '"まぁいっか"를 우리말로 가장 자연스럽게 옮기면?', opts: ['뭐 어때 / 됐어', '정말 화나', '미안해'], ans: 0, exp: '가볍게 넘기며 쓰는 말버릇 표현이에요.' },
-  { q: '친한 친구한테 "그거 정말이야?"라고 묻고 싶을 땐?', opts: ['それ本当ですか', 'それ本当？', '誰にも会いたい'], ans: 1, exp: '정중형은 それ本当ですか, 반말은 それ本当？!' },
+  { q: '친한 친구한테 "그거 정말이야?"라고 묻고 싶을 땐?', opts: ['それ本当ですか', 'それ本当？', 'それ本当だった'], ans: 1, exp: '정중형은 それ本当ですか, 반말은 それ本当？!' },
   { q: '"조금 목소리가 듣고 싶어졌어요"에 들어간 표현은?', opts: ['聞きたくなりました', '窓を開けて', '口癖になった'], ans: 0, exp: '聞く(듣다) → 聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌어요).' }
 ];
 
@@ -479,6 +515,7 @@ let quizAns = JSON.parse(localStorage.getItem(K_QUIZ) || '{}');
 let showPron = localStorage.getItem('miku_show_pron') !== '0';
 let showKo = true;
 let playingId = null, seqQueue = [];
+let allPlaying = false;
 const audio = document.getElementById('player');
 
 function save() {
@@ -486,6 +523,35 @@ function save() {
   localStorage.setItem(ks[0], JSON.stringify([...doneSet]));
   localStorage.setItem(ks[1], JSON.stringify([...bmSet]));
   localStorage.setItem(ks[2], JSON.stringify(quizAns));
+}
+
+function mikuKindOf(d){
+  if (d && d.kind) return d.kind;
+  const t = ((d && d.label) || '') + ' ' + ((d && d.badge) || '');
+  if (/복습|주간/.test(t)) return '주간 복습';
+  if (/인터뷰|토크|TALK/i.test(t)) return '공식 인터뷰';
+  if (/애니|ANIME|アニメ/i.test(t)) return '미니 애니';
+  if (/노래|가사|SONG/i.test(t)) return '원곡 가사';
+  return '회차';
+}
+function mikuLvOf(l){
+  if (l && l.lv) return l.lv;
+  const pl = String((l && l.jp) || '').replace(/<[^>]*>/g, '');
+  const k = (pl.match(/[\u4e00-\u9fff]/g) || []).length;
+  if (k <= 1) return 'N5';
+  if (k <= 3) return 'N4';
+  if (k <= 6) return 'N3';
+  return 'N2';
+}
+function mikuYgOf(l){
+  if (l && l.yg) return l.yg;
+  let t = String((l && (l.expr || l.tag)) || '');
+  t = t.replace(/〜/g, ' ').replace(/[()（）]/g, ' ').replace(/[가-힣]+/g, ' ');
+  return t.split('/')[0].trim().split(/\s+/)[0] || '';
+}
+function ygChipHTML(yg){
+  if (!yg) return '';
+  return '<div class="yg-row"><a class="yg-chip" href="https://youglish.com/pronounce/' + encodeURIComponent(yg) + '/japanese" target="_blank" rel="noopener">🔊 더 많은 활용 보기 · ' + yg + '</a></div>';
 }
 
 function renderProgress() {
@@ -497,7 +563,7 @@ function renderProgress() {
   const t2 = document.getElementById('progTextBottom');
   if (t1) t1.textContent = txt;
   if (t2) t2.textContent = txt;
-  const chipsHtml = LINES.map((l, i) => `<span class="up-chip${doneSet.has(l.id) ? ' on' : ''}">${i + 1}</span>`).join('');
+  const chipsHtml = LINES.map((l, i) => `<button type="button" class="up-chip${doneSet.has(l.id) ? ' on' : ''}" data-line-idx="${i}">${i + 1}</button>`).join('');
   const c1 = document.getElementById('progChipsTop');
   const c2 = document.getElementById('progChipsBottom');
   if (c1) c1.innerHTML = chipsHtml;
@@ -506,7 +572,7 @@ function renderProgress() {
 
 function playLine(line, rate = 1.0, keepQueue = false) {
   if (!keepQueue && typeof syncYtToKey === 'function' && line) syncYtToKey(line.id);
-  if (!keepQueue) seqQueue = [];
+  if (!keepQueue) { seqQueue = []; resetAllBtn(); }
   playingId = line.id;
   audio.src = line.audio;
   audio.playbackRate = rate;
@@ -520,24 +586,29 @@ audio.addEventListener('ended', () => {
     setTimeout(() => playLine(next, 1.0, true), 380);
   } else {
     playingId = null;
+    resetAllBtn();
     renderCards();
   }
 });
 
-function cardHTML(l) {
+function cardHTML(l, forReview) {
   const done = doneSet.has(l.id);
   const bm = bmSet.has(l.id);
-  const playing = playingId === l.id;
+  const playing = !forReview && playingId === l.id;
+  const synced = !forReview && window.__ytSyncLineId === l.id;
+  const lv = mikuLvOf(l);
+  const yg = mikuYgOf(l);
   return `
-    <div class="card ${done ? 'done' : ''} ${playing ? 'playing' : ''}">
+    <div class="card ${done ? 'done' : ''} ${playing ? 'playing' : ''} ${synced ? 'yt-sync-active' : ''}" data-line-id="${l.id}">
       <div class="card-head">
         <span class="num">TRACK 0${l.id}</span>
-        <span class="tag">${l.tag}</span>
+        <span class="card-meta"><span class="lv-badge">${lv}</span><span class="tag">${l.tag}</span></span>
       </div>
       <div class="jp">${l.jp}</div>
       ${showPron ? `<div class="ko-pron">${l.pron}</div>` : ''}
       ${showKo ? `<div class="meaning">${l.ko}</div>` : ''}
       <div class="note">${l.note}</div>
+      ${forReview ? '' : ygChipHTML(yg)}
       <div class="btn-row">
         <button class="act-btn play" type="button" onclick="onPlay(${l.id},1.0)">♪ 듣기</button>
         <button class="act-btn" type="button" onclick="onPlay(${l.id},0.75)">0.75x</button>
@@ -548,10 +619,10 @@ function cardHTML(l) {
 }
 
 function renderCards() {
-  document.getElementById('cardList').innerHTML = LINES.map(cardHTML).join('');
+  document.getElementById('cardList').innerHTML = LINES.map(l => cardHTML(l, false)).join('');
   const rev = LINES.filter(l => bmSet.has(l.id));
   document.getElementById('reviewList').innerHTML = rev.length
-    ? rev.map(cardHTML).join('')
+    ? rev.map(l => cardHTML(l, true)).join('')
     : '<div class="empty">아직 복습장에 담은 문장이 없어요.<br>어려운 문장에서 <b>☆ 복습</b>을 눌러 모아 보세요!</div>';
   renderProgress();
 }
@@ -577,10 +648,36 @@ window.onDone = (id) => { doneSet.has(id) ? doneSet.delete(id) : doneSet.add(id)
 window.onBm = (id) => { bmSet.has(id) ? bmSet.delete(id) : bmSet.add(id); save(); renderCards(); };
 window.onQuiz = (qi, oi) => { quizAns[qi] = oi; save(); renderQuiz(); };
 
+function resetAllBtn(){
+  allPlaying = false;
+  const b = document.getElementById('btnAll');
+  if (b) b.textContent = '▶ 전체 연속 듣기';
+}
 document.getElementById('btnAll').onclick = () => {
+  const b = document.getElementById('btnAll');
+  if (allPlaying) {
+    seqQueue = [];
+    try { audio.pause(); } catch(e){}
+    playingId = null;
+    resetAllBtn();
+    renderCards();
+    return;
+  }
+  allPlaying = true;
+  if (b) b.textContent = '■ 정지';
   seqQueue = LINES.slice(1);
   playLine(LINES[0], 1.0, true);
 };
+
+/* #9 진행률 번호 칩 클릭 → 해당 문장 카드로 부드럽게 스크롤 */
+document.addEventListener('click', (e) => {
+  const t = e.target;
+  const chip = (t && t.closest) ? t.closest('.up-chip[data-line-idx]') : null;
+  if (!chip) return;
+  const cards = document.querySelectorAll('#cardList .card');
+  const c = cards[Number(chip.dataset.lineIdx)];
+  if (c) c.scrollIntoView({ behavior: 'smooth', block: 'center' });
+});
 const pronBtn = document.getElementById('togPron');
 pronBtn.classList.toggle('on', showPron);
 pronBtn.textContent = `한글 발음 ${showPron?'ON':'OFF'}`;
@@ -608,6 +705,8 @@ renderQuiz();
 const MIKU_DAYS = [
   {
     key: "d1",
+    kind: "원곡 가사",
+    metaPill: "원곡 가사 · 8문장",
     label: "DAY 01 · 노래 (ハロ／ハワユ)",
     badge: "♪ DAY 01 · SONG 편",
     sub: "노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 1 곡: <b>ハロ／ハワユ (Hello / How are you)</b> · ナノウ feat. 初音ミク",
@@ -619,6 +718,8 @@ const MIKU_DAYS = [
   },
   {
     key: "d2",
+    kind: "미니 애니",
+    metaPill: "미니 애니 · 8문장",
     label: "DAY 02 · 애니 (あはれ！名作くん 63話)",
     badge: "🎬 DAY 02 · ANIME 편",
     sub: "노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 2 애니: <b>あはれ！名作くん 63話「初音ミク」</b> · Eテレ 공식",
@@ -626,19 +727,19 @@ const MIKU_DAYS = [
     kDone: "miku_d2_done", kBm: "miku_d2_bm", kQuiz: "miku_d2_quiz",
     segs: {1:[43.5,47.5],2:[58.5,60.5],3:[59.5,62.5],4:[63.5,65.5],5:[68.5,71.5],6:[80.5,83.5],7:[84.5,87.5],8:[253.5,256.5]},
     lines: [
-      { id: 1, audio: 'audio/d2_01.mp3', tag: '물론 알지', jp: 'もちろん<ruby>知<rt>し</rt></ruby>ってるよ！', pron: '모치론 싯테루요!', ko: '물론 알지!', note: 'もちろん(물론) + 知ってる(알고 있어). 친구가 "누구 알아?" 하고 물을 때 바로 튀어나오는 초급 핵심 문장!' },
-      { id: 2, audio: 'audio/d2_02.mp3', tag: '자기소개', jp: 'えーっ！<ruby>初音<rt>はつね</rt></ruby>ミクです。', pron: '에엣! 하츠네 미쿠데스.', ko: '엣! 하츠네 미쿠입니다.', note: '자기소개의 기본형 「〜です」. 의외로 엉뚱하고 딱딱한 미쿠의 첫인사가 웃음 포인트예요!' },
-      { id: 3, audio: 'audio/d2_03.mp3', tag: '本物', jp: 'おお、これが<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>初音<rt>はつね</rt></ruby>ミク！', pron: '오오, 코레가 혼모노노 하츠네 미쿠!', ko: '오오, 이게 진짜 하츠네 미쿠!', note: '本物(ほんもの) = 진짜, 실물. 반대말은 偽物(にせもの, 가짜)!' },
-      { id: 4, audio: 'audio/d2_04.mp3', tag: '말투', jp: 'なんかしゃべりがかたいね。', pron: '난카 샤베리가 카타이네.', ko: '왠지 말투가 딱딱하네.', note: 'しゃべり(말투·말솜씨) + かたい(딱딱하다/경직되다). なんか(왠지)는 회화에서 정말 많이 써요.' },
-      { id: 5, audio: 'audio/d2_05.mp3', tag: '부탁', jp: 'イメージで<ruby>頼<rt>たの</rt></ruby>むよ！', pron: '이메-지데 타노무요!', ko: '이미지에 맞게 부탁해!', note: '頼む(たのむ) = 부탁하다. 정중하게는 お願いします, 친한 사이엔 頼むよ!' },
-      { id: 6, audio: 'audio/d2_06.mp3', tag: '반전', jp: '<ruby>愛<rt>あい</rt></ruby>してるぞ！', pron: '아이시테루조!', ko: '사랑한다!', note: 'ぞ는 거칠거나 남자다운 말끝. 귀여운 미쿠가 갑자기 ぞ를 써서 다들 빵 터지는 명대사예요.' },
-      { id: 7, audio: 'audio/d2_07.mp3', tag: '의심', jp: 'あれ、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>初音<rt>はつね</rt></ruby>ミクかね？', pron: '아레, 혼토오니 하츠네 미쿠카네?', ko: '어라, 정말 하츠네 미쿠 맞나?', note: '〜かね는 "~일까나?" 하고 고개를 갸웃거리며 묻는 자연스러운 말투예요.' },
-      { id: 8, audio: 'audio/d2_08.mp3', tag: '엔딩', jp: 'めでたし、めでたし！', pron: '메데타시, 메데타시!', ko: '해피엔딩, 해피엔딩!', note: '옛날이야기나 만화가 기분 좋게 끝날 때 항상 붙이는 마무리 관용구예요!' }
+      { id: 1, audio: 'audio/d2_01.mp3', lv: 'N5', yg: '知ってる', tag: '물론 알지', jp: 'もちろん<ruby>知<rt>し</rt></ruby>ってるよ！', pron: '모치론 싯테루요!', ko: '물론 알지!', note: 'もちろん(물론) + 知ってる(알고 있어). 친구가 "누구 알아?" 하고 물을 때 바로 튀어나오는 초급 핵심 문장!' },
+      { id: 2, audio: 'audio/d2_02.mp3', lv: 'N5', yg: '初音ミク', tag: '자기소개', jp: 'えーっ！<ruby>初音<rt>はつね</rt></ruby>ミクです。', pron: '에엣! 하츠네 미쿠데스.', ko: '엣! 하츠네 미쿠입니다.', note: '자기소개의 기본형 「〜です」. 의외로 엉뚱하고 딱딱한 미쿠의 첫인사가 웃음 포인트예요!' },
+      { id: 3, audio: 'audio/d2_03.mp3', lv: 'N5', yg: '本物', tag: '本物', jp: 'おお、これが<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>初音<rt>はつね</rt></ruby>ミク！', pron: '오오, 코레가 혼모노노 하츠네 미쿠!', ko: '오오, 이게 진짜 하츠네 미쿠!', note: '本物(ほんもの) = 진짜, 실물. 반대말은 偽物(にせもの, 가짜)!' },
+      { id: 4, audio: 'audio/d2_04.mp3', lv: 'N4', yg: 'かたいね', tag: '말투', jp: 'なんかしゃべりがかたいね。', pron: '난카 샤베리가 카타이네.', ko: '왠지 말투가 딱딱하네.', note: 'しゃべり(말투·말솜씨) + かたい(딱딱하다/경직되다). なんか(왠지)는 회화에서 정말 많이 써요.' },
+      { id: 5, audio: 'audio/d2_05.mp3', lv: 'N4', yg: '頼むよ', tag: '부탁', jp: 'イメージで<ruby>頼<rt>たの</rt></ruby>むよ！', pron: '이메-지데 타노무요!', ko: '이미지에 맞게 부탁해!', note: '頼む(たのむ) = 부탁하다. 정중하게는 お願いします, 친한 사이엔 頼むよ!' },
+      { id: 6, audio: 'audio/d2_06.mp3', lv: 'N4', yg: '愛してる', tag: '반전', jp: '<ruby>愛<rt>あい</rt></ruby>してるぞ！', pron: '아이시테루조!', ko: '사랑한다!', note: 'ぞ는 거칠거나 남자다운 말끝. 귀여운 미쿠가 갑자기 ぞ를 써서 다들 빵 터지는 명대사예요.' },
+      { id: 7, audio: 'audio/d2_07.mp3', lv: 'N4', yg: '本当に', tag: '의심', jp: 'あれ、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>初音<rt>はつね</rt></ruby>ミクかね？', pron: '아레, 혼토-니 하츠네 미쿠카네?', ko: '어라, 정말 하츠네 미쿠 맞나?', note: '〜かね는 "~일까나?" 하고 고개를 갸웃거리며 묻는 자연스러운 말투예요.' },
+      { id: 8, audio: 'audio/d2_08.mp3', lv: 'N4', yg: 'めでたしめでたし', tag: '엔딩', jp: 'めでたし、めでたし！', pron: '메데타시, 메데타시!', ko: '해피엔딩, 해피엔딩!', note: '옛날이야기나 만화가 기분 좋게 끝날 때 항상 붙이는 마무리 관용구예요!' }
     ],
     quiz: [
       { q: '"もちろん知ってるよ！"의 뜻은?', opts: ['전혀 몰라!', '물론 알지!', '조금만 알아'], ans: 1, exp: 'もちろん = 물론! 知ってる = 알고 있어.' },
       { q: '"本物の初音ミク"의 "本物" 반대말은?', opts: ['偽物(가짜)', '小物(소품)', '買い物(쇼핑)'], ans: 0, exp: '本物(진짜) ↔ 偽物(가짜)!' },
-      { q: '친근하게 "부탁해!"라고 말할 때는?', opts: ['頼むよ！', 'かたいね', 'めでたし'], ans: 0, exp: '頼む(たのむ) = 부탁하다.' },
+      { q: '친근하게 "부탁해!"라고 말할 때는?', opts: ['頼むよ！', 'かたいね', 'お願いします'], ans: 0, exp: '頼む(たのむ) = 부탁하다.' },
       { q: '이야기가 기분 좋게 끝날 때 쓰는 말은?', opts: ['えーっ！', 'めでたし、めでたし！', 'あれ？'], ans: 1, exp: '동화·애니 단골 엔딩 멘트예요!' }
     ]
   }
@@ -651,7 +752,14 @@ const mikuNext = document.getElementById("btnNextDay");
 function applyMikuDay(idx) {
   currentMikuIdx = Math.max(0, Math.min(MIKU_DAYS.length - 1, idx));
   const d = MIKU_DAYS[currentMikuIdx];
+  const _actTab = document.querySelector(".tab.active");
+  if (_actTab && _actTab.dataset.tab === "review") { const _st = document.querySelector(".tab[data-tab=\"study\"]"); if (_st) _st.click(); }
+  try { if (typeof stopCardAudio === "function") stopCardAudio(); } catch(e){}
+  window.__ytSyncLineId = null;
+  window.__ytSyncIdx = -1;
   const badge = document.querySelector(".badge"); if (badge) badge.textContent = d.badge;
+  const mp = document.getElementById("dayMetaPill");
+  if (mp) mp.textContent = d.metaPill || (mikuKindOf(d) + " · " + d.lines.length + "문장");
   const sub = document.querySelector(".sub"); if (sub) sub.innerHTML = d.sub;
   const l1 = document.getElementById("src01"), l2 = document.getElementById("src02");
   if (l1) l1.classList.toggle("hidden", d.key !== "d1");
@@ -705,16 +813,69 @@ window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {1:[43.5,47.5],2:[58.5,60.5
 
 function stopCardAudio() {
   try { if (typeof audio !== 'undefined' && audio) audio.pause(); if (typeof seqQueue !== 'undefined') seqQueue = []; } catch (e) {}
+  try { if (typeof playingId !== 'undefined') playingId = null; } catch (e) {}
+  try { if (typeof resetAllBtn === 'function') resetAllBtn(); } catch (e) {}
 }
+
+function updateYtScrollOffset(){
+  const card = document.getElementById("ytEmbedCard");
+  if (!card) return;
+  const h = card.offsetHeight + 12;
+  document.documentElement.style.setProperty("--yt-scroll-off", Math.max(12, Math.round(h)) + "px");
+}
+(function(){
+  const card = document.getElementById("ytEmbedCard");
+  const btn = document.getElementById("ytFoldBtn");
+  if (!card || !btn) return;
+  btn.addEventListener("click", () => {
+    const collapsed = card.classList.toggle("collapsed");
+    btn.textContent = collapsed ? "펼치기 ▼" : "접기 ▲";
+    btn.setAttribute("aria-expanded", String(!collapsed));
+    if (collapsed) { try { if (ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){} }
+    updateYtScrollOffset();
+  });
+})();
+window.addEventListener("resize", updateYtScrollOffset);
+window.addEventListener("load", updateYtScrollOffset);
+updateYtScrollOffset();
+
+function ytAutoSyncFromTime(t){
+  if (typeof LINES === "undefined") return;
+  const panel = document.getElementById("panelStudy");
+  const list = document.getElementById("cardList");
+  if (!panel || !list) return;
+  let idx = -1;
+  for (let i = 0; i < LINES.length; i++){
+    const seg = (window.YT_SEGS || {})[LINES[i].id];
+    if (seg && t >= seg[0] && t < seg[1]) { idx = i; break; }
+  }
+  const cards = list.querySelectorAll(".card");
+  cards.forEach((c, i) => c.classList.toggle("yt-sync-active", i === idx));
+  window.__ytSyncLineId = idx >= 0 ? LINES[idx].id : null;
+  if (idx < 0) { window.__ytSyncIdx = -1; return; }
+  if (Date.now() < (window.__ytScrollYieldUntil || 0)) return;
+  if (panel.classList.contains("hidden")) return;
+  if (window.__ytSyncIdx !== idx && cards[idx]) {
+    window.__ytSyncIdx = idx;
+    cards[idx].scrollIntoView({ behavior: "smooth", block: "start" });
+  }
+}
+function markYtUserScrollYield(){ window.__ytScrollYieldUntil = Date.now() + 3500; }
+window.addEventListener("touchstart", markYtUserScrollYield, { passive: true });
+window.addEventListener("wheel", markYtUserScrollYield, { passive: true });
 
 function startYtLoopWatch() {
   stopYtLoopWatch();
   ytLoopTimer = setInterval(() => {
-    if (!ytLoopOn || !ytActiveSeg || !ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
+    if (!ytReady || !ytPlayer || !ytPlayer.getPlayerState) return;
     if (ytPlayer.getPlayerState() !== 1) return;
     const t = ytPlayer.getCurrentTime();
-    if (Date.now() < (window.__ytManualUntil || 0)) return;
-    if (t >= ytActiveSeg[1]) ytPlayer.seekTo(ytActiveSeg[0], true);
+    if (ytLoopOn && ytActiveSeg) {
+      if (Date.now() < (window.__ytManualUntil || 0)) return;
+      if (t >= ytActiveSeg[1]) ytPlayer.seekTo(ytActiveSeg[0], true);
+      return;
+    }
+    ytAutoSyncFromTime(t);
   }, 150);
 }
 
@@ -731,6 +892,7 @@ function onYouTubeIframeAPIReady() {
       onStateChange: (ev) => {
         if (ev.data === 1) {
           stopCardAudio();
+          window.__ytSyncIdx = -1;
           startYtLoopWatch();
         } else if (ev.data === 2 || ev.data === 0) {
           stopYtLoopWatch();
@@ -878,6 +1040,8 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
   const closeBtn = document.getElementById("lecCloseBtn");
+  const lecSheetEl = document.getElementById("lecSheet");
+  const lecHdrEl = modal ? modal.querySelector(".lec-hdr") : null;
   const lecA = document.getElementById("lecAudio");
   const playBtn = document.getElementById("lecPlayBtn");
   const nowEl = document.getElementById("lecNow");
@@ -896,10 +1060,23 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     try { if (typeof playingId !== "undefined") { playingId = null; if (typeof renderCards === "function") renderCards(); } } catch(e){}
     try { if (typeof ytPlayer !== "undefined" && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
   }
+  let lecAutoCloseTimer = null;
+  function cancelLecAutoClose(){ if (lecAutoCloseTimer) { clearTimeout(lecAutoCloseTimer); lecAutoCloseTimer = null; } }
+  function scheduleLecAutoClose(){ cancelLecAutoClose(); lecAutoCloseTimer = setTimeout(() => { if (modal.classList.contains("open") && lecA.ended) closeLec(); }, 3000); }
+  function syncLecHdrH(){ if (lecSheetEl && lecHdrEl) lecSheetEl.style.setProperty("--lecHdrH", Math.round(lecHdrEl.offsetHeight) + "px"); }
   function closeLec(){
+    cancelLecAutoClose();
     modal.classList.remove("open");
     try { lecA.pause(); } catch(e){}
   }
+  window.addEventListener("resize", syncLecHdrH);
+  if (lecSheetEl) {
+    lecSheetEl.addEventListener("touchstart", cancelLecAutoClose, { passive: true });
+    lecSheetEl.addEventListener("pointerdown", cancelLecAutoClose, { passive: true });
+    lecSheetEl.addEventListener("wheel", cancelLecAutoClose, { passive: true });
+    lecSheetEl.addEventListener("scroll", cancelLecAutoClose, { passive: true });
+  }
+  modal.addEventListener("touchstart", cancelLecAutoClose, { passive: true });
   function update(){
     const t = lecA.currentTime || 0, dur = lecA.duration || TOTAL;
     curEl.textContent = fmt(t); totEl.textContent = fmt(dur);
@@ -925,14 +1102,14 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     if (openBtn) openBtn.classList.toggle("hidden", !ok);
     if (!ok) closeLec();
   }
-  if (openBtn) openBtn.addEventListener("click", () => { pauseOthers(); modal.classList.add("open"); update(); lecA.play().catch(()=>{}); });
+  if (openBtn) openBtn.addEventListener("click", () => { cancelLecAutoClose(); syncLecHdrH(); pauseOthers(); modal.classList.add("open"); update(); lecA.play().catch(()=>{}); });
   if (closeBtn) closeBtn.addEventListener("click", closeLec);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeLec(); });
   document.querySelectorAll(".tab").forEach(tb => tb.addEventListener("click", () => { closeLec(); refreshLecBtn(); }));
-  playBtn.addEventListener("click", () => { if (lecA.paused) { pauseOthers(); lecA.play().catch(()=>{}); } else lecA.pause(); });
-  lecA.addEventListener("play", () => playBtn.textContent = "❚❚");
+  playBtn.addEventListener("click", () => { cancelLecAutoClose(); if (lecA.paused) { pauseOthers(); lecA.play().catch(()=>{}); } else lecA.pause(); });
+  lecA.addEventListener("play", () => { cancelLecAutoClose(); playBtn.textContent = "❚❚"; });
   lecA.addEventListener("pause", () => playBtn.textContent = "▶");
-  lecA.addEventListener("ended", () => playBtn.textContent = "▶");
+  lecA.addEventListener("ended", () => { playBtn.textContent = "▶"; scheduleLecAutoClose(); });
   lecA.addEventListener("timeupdate", update);
   lecA.addEventListener("loadedmetadata", update);
   barWrap.addEventListener("click", (e) => {
