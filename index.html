@@ -40,17 +40,6 @@
     position: relative;
     overflow: hidden;
   }
-  .hero::after {
-    content: "01";
-    position: absolute;
-    right: 14px;
-    top: -6px;
-    font-family: 'Barlow Condensed', sans-serif;
-    font-size: 72px;
-    font-weight: 700;
-    color: rgba(57,197,187,.09);
-    pointer-events: none;
-  }
   .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
   .badge {
     display: inline-flex; align-items: center; gap: 6px;
@@ -379,8 +368,7 @@
   .yt-head { display:flex; align-items:center; justify-content:space-between; gap:8px; margin:0 0 8px; }
   .yt-head-title { font-size:12px; font-weight:800; color:#9BF5EE; }
   .yt-fold-btn { border:1px solid rgba(57,197,187,.5); background:#182336; color:#E5F7F5; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
-  .yt-embed-card.collapsed .yt-frame-wrap, .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
-  .yt-embed-card.collapsed .yt-head { margin-bottom:0; }
+  .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
   /* #14 싱크 문장 강조 + 자동 스크롤 여백 */
   .card { scroll-margin-top: var(--yt-scroll-off, 300px); }
   .card.yt-sync-active { border-color:#39c5bb !important; background:#1A3047; box-shadow:0 0 0 2px rgba(57,197,187,.32); }
@@ -398,6 +386,17 @@
   .lec-bx, .lec-exi, .lec-jp, .lec-box.tip { line-height:2.0 !important; }
   /* 미니 강의 오디오 컨트롤러 상단 고정 */
   .lec-player { position:-webkit-sticky; position:sticky; top:calc(var(--lecHdrH, 44px) - 14px); z-index:4; box-shadow:0 8px 14px rgba(0,0,0,.35); }
+  /* 문장 카드 헤더 4개 앱 통일: #1 · 주요표현(일본어) · 난이도 / 한글표현 */
+  .ch-top { display:flex; align-items:center; gap:7px; min-width:0; margin:0 0 4px; }
+  .ch-no { flex:0 0 auto; font-family:'JetBrains Mono', monospace; font-size:12.5px; font-weight:800; line-height:1.45; color:var(--mint-bright); background:rgba(57,197,187,.14); border:1px solid rgba(57,197,187,.42); border-radius:999px; padding:1px 8px; }
+  .ch-expr { flex:1 1 auto; min-width:0; font-size:16.5px; font-weight:800; line-height:1.35; color:#FFFFFF; overflow-wrap:anywhere; }
+  .ch-top .lv-badge { flex:0 0 auto; margin-left:2px; }
+  .ch-sub { display:flex; justify-content:space-between; align-items:baseline; gap:8px; margin:0 0 8px; font-size:12.5px; line-height:1.45; color:var(--sub); }
+  .ch-line { min-width:0; overflow-wrap:anywhere; }
+  .ch-who { font-weight:800; color:var(--mint-bright); }
+  .ch-ko { font-weight:600; }
+  .ch-ts { flex:0 0 auto; font-size:11.5px; color:var(--sub); white-space:nowrap; }
+  @media (max-width:360px) { .ch-expr { font-size:15.5px; } .ch-no { font-size:12px; padding:1px 7px; } }
 </style>
 </head>
 <body>
@@ -486,14 +485,14 @@
 <audio id="player" preload="none"></audio>
 <script>
 const MIKU_D1_LINES = [
-  { id: 1, audio: 'audio/d1_01.mp3', lv: 'N4', yg: '窓を開けて', tag: '〜て 연결', jp: '<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて、<ruby>小<rt>ちい</rt></ruby>さく<ruby>呟<rt>つぶや</rt></ruby>いた', pron: '마도오 아케테, 치이사쿠 츠부야이타', ko: '창문을 열고 작게 중얼거렸어', note: '開ける(열다) → 開けて(열고). 동작 두 개를 순서대로 이을 때 쓰는 가장 기본적인 て형이에요.' },
-  { id: 2, audio: 'audio/d1_02.mp3', lv: 'N4', yg: '誰もいない', tag: '誰も〜ない', jp: '<ruby>誰<rt>だれ</rt></ruby>もいない、<ruby>部屋<rt>へや</rt></ruby>で<ruby>一人<rt>ひとり</rt></ruby>', pron: '다레모 이나이, 헤야데 히토리', ko: '아무도 없는 방에서 혼자', note: '誰も + 부정형(いない) = "아무도 없다". 일상 회화에서 정말 자주 쓰이는 패턴이에요.' },
-  { id: 3, audio: 'audio/d1_03.mp3', lv: 'N4', yg: '朝が来た', tag: '〜が来た', jp: '<ruby>朝<rt>あさ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たよ、<ruby>土砂降<rt>どしゃぶ</rt></ruby>りの<ruby>朝<rt>あさ</rt></ruby>が', pron: '아사가 키타요, 도샤부리노 아사가', ko: '아침이 왔어, 억수같이 쏟아지는 아침이', note: '土砂降り(どしゃぶり)는 비가 양동이로 붓듯 "억수같이 쏟아짐"을 뜻하는 재미있는 표현이에요.' },
-  { id: 4, audio: 'audio/d1_04.mp3', lv: 'N4', yg: '口癖になった', tag: '〜になった', jp: 'もう<ruby>口癖<rt>くちぐせ</rt></ruby>になった「まぁいっか」', pron: '모- 쿠치구세니 낫타 "마아 잇카"', ko: '이제 말버릇이 돼 버린 "뭐 어때"', note: '口癖(말버릇) + になる(이 되다). "まぁいっか"는 친구 사이에서 가볍게 넘길 때 자주 써요.' },
-  { id: 5, audio: 'audio/d1_05.mp3', lv: 'N3', yg: '頭を過る', tag: '頭を過る', jp: '<ruby>昨日<rt>きのう</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>が、ふと<ruby>頭<rt>あたま</rt></ruby>を<ruby>過<rt>よぎ</rt></ruby>る', pron: '키노-노 코토바가, 후토 아타마오 요기루', ko: '어제의 말이 문득 머리를 스쳐 가', note: 'ふと(문득), 頭を過る(머리를 스치다). 일기나 소설·가사에 자주 나오는 감성 표현이에요.' },
-  { id: 6, audio: 'audio/d1_06.mp3', lv: 'N4', yg: '会いたくない', tag: '〜たくない', jp: '<ruby>誰<rt>だれ</rt></ruby>にも<ruby>会<rt>あ</rt></ruby>いたくないのですか', pron: '다레니모 아이타쿠나이노데스카', ko: '아무도 만나고 싶지 않은 건가요?', note: '会いたい(만나고 싶다)의 부정형 会いたくない(만나고 싶지 않다) + 〜のですか(〜인 건가요?).' },
-  { id: 7, audio: 'audio/d1_07.mp3', lv: 'N5', yg: '本当ですか', tag: '本当ですか', jp: 'それ<ruby>本当<rt>ほんとう</rt></ruby>ですか', pron: '소레 혼토-데스카', ko: '그거 정말인가요?', note: '짧지만 실전 활용도 100%! 반말로는 "それ本当？(소레 혼토?)"라고 해요.' },
-  { id: 8, audio: 'audio/d1_08.mp3', lv: 'N4', yg: '聞きたくなりました', tag: '〜たくなった', jp: '<ruby>少<rt>すこ</rt></ruby>し<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>きたくなりました', pron: '스코시 코에가 키키타쿠 나리마시타', ko: '조금 목소리가 듣고 싶어졌어요', note: '聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌습니다). 〜たくなる는 "〜하고 싶어지다"!' }
+  { id: 1, audio: 'audio/d1_01.mp3', lv: 'N4', yg: '窓を開けて', tag: '〜て 연결', exprJa: '〜て', exprKo: '~하고', jp: '<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて、<ruby>小<rt>ちい</rt></ruby>さく<ruby>呟<rt>つぶや</rt></ruby>いた', pron: '마도오 아케테, 치이사쿠 츠부야이타', ko: '창문을 열고 작게 중얼거렸어', note: '開ける(열다) → 開けて(열고). 동작 두 개를 순서대로 이을 때 쓰는 가장 기본적인 て형이에요.' },
+  { id: 2, audio: 'audio/d1_02.mp3', lv: 'N4', yg: '誰もいない', tag: '誰も〜ない', exprJa: '誰も〜ない', exprKo: '아무도 ~없다', jp: '<ruby>誰<rt>だれ</rt></ruby>もいない、<ruby>部屋<rt>へや</rt></ruby>で<ruby>一人<rt>ひとり</rt></ruby>', pron: '다레모 이나이, 헤야데 히토리', ko: '아무도 없는 방에서 혼자', note: '誰も + 부정형(いない) = "아무도 없다". 일상 회화에서 정말 자주 쓰이는 패턴이에요.' },
+  { id: 3, audio: 'audio/d1_03.mp3', lv: 'N4', yg: '朝が来た', tag: '〜が来た', exprJa: '〜が来た', exprKo: '~가 왔다', jp: '<ruby>朝<rt>あさ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たよ、<ruby>土砂降<rt>どしゃぶ</rt></ruby>りの<ruby>朝<rt>あさ</rt></ruby>が', pron: '아사가 키타요, 도샤부리노 아사가', ko: '아침이 왔어, 억수같이 쏟아지는 아침이', note: '土砂降り(どしゃぶり)는 비가 양동이로 붓듯 "억수같이 쏟아짐"을 뜻하는 재미있는 표현이에요.' },
+  { id: 4, audio: 'audio/d1_04.mp3', lv: 'N4', yg: '口癖になった', tag: '〜になった', exprJa: '〜になった', exprKo: '~이 되다', jp: 'もう<ruby>口癖<rt>くちぐせ</rt></ruby>になった「まぁいっか」', pron: '모- 쿠치구세니 낫타 "마아 잇카"', ko: '이제 말버릇이 돼 버린 "뭐 어때"', note: '口癖(말버릇) + になる(이 되다). "まぁいっか"는 친구 사이에서 가볍게 넘길 때 자주 써요.' },
+  { id: 5, audio: 'audio/d1_05.mp3', lv: 'N3', yg: '頭を過る', tag: '頭を過る', exprJa: '頭を過る', exprKo: '머리를 스치다', jp: '<ruby>昨日<rt>きのう</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>が、ふと<ruby>頭<rt>あたま</rt></ruby>を<ruby>過<rt>よぎ</rt></ruby>る', pron: '키노-노 코토바가, 후토 아타마오 요기루', ko: '어제의 말이 문득 머리를 스쳐 가', note: 'ふと(문득), 頭を過る(머리를 스치다). 일기나 소설·가사에 자주 나오는 감성 표현이에요.' },
+  { id: 6, audio: 'audio/d1_06.mp3', lv: 'N4', yg: '会いたくない', tag: '〜たくない', exprJa: '〜たくない', exprKo: '~하고 싶지 않다', jp: '<ruby>誰<rt>だれ</rt></ruby>にも<ruby>会<rt>あ</rt></ruby>いたくないのですか', pron: '다레니모 아이타쿠나이노데스카', ko: '아무도 만나고 싶지 않은 건가요?', note: '会いたい(만나고 싶다)의 부정형 会いたくない(만나고 싶지 않다) + 〜のですか(〜인 건가요?).' },
+  { id: 7, audio: 'audio/d1_07.mp3', lv: 'N5', yg: '本当ですか', tag: '本当ですか', exprJa: '本当ですか', exprKo: '정말인가요?', jp: 'それ<ruby>本当<rt>ほんとう</rt></ruby>ですか', pron: '소레 혼토-데스카', ko: '그거 정말인가요?', note: '짧지만 실전 활용도 100%! 반말로는 "それ本当？(소레 혼토?)"라고 해요.' },
+  { id: 8, audio: 'audio/d1_08.mp3', lv: 'N4', yg: '聞きたくなりました', tag: '〜たくなった', exprJa: '〜たくなった', exprKo: '~하고 싶어졌다', jp: '<ruby>少<rt>すこ</rt></ruby>し<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>きたくなりました', pron: '스코시 코에가 키키타쿠 나리마시타', ko: '조금 목소리가 듣고 싶어졌어요', note: '聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌습니다). 〜たくなる는 "〜하고 싶어지다"!' }
 ];
 
 const LINES = MIKU_D1_LINES.slice();
@@ -600,9 +599,13 @@ function cardHTML(l, forReview) {
   const yg = mikuYgOf(l);
   return `
     <div class="card ${done ? 'done' : ''} ${playing ? 'playing' : ''} ${synced ? 'yt-sync-active' : ''}" data-line-id="${l.id}">
-      <div class="card-head">
-        <span class="num">TRACK 0${l.id}</span>
-        <span class="card-meta"><span class="lv-badge">${lv}</span><span class="tag">${l.tag}</span></span>
+      <div class="ch-top">
+        <span class="ch-no">#${l.id}</span>
+        <span class="ch-expr">${l.exprJa || l.tag || ''}</span>
+        <span class="lv-badge">${lv}</span>
+      </div>
+      <div class="ch-sub">
+        <span class="ch-line"><span class="ch-ko">${l.exprKo || ''}</span></span>
       </div>
       <div class="jp">${l.jp}</div>
       ${showPron ? `<div class="ko-pron">${l.pron}</div>` : ''}
@@ -727,14 +730,14 @@ const MIKU_DAYS = [
     kDone: "miku_d2_done", kBm: "miku_d2_bm", kQuiz: "miku_d2_quiz",
     segs: {1:[43.5,47.5],2:[58.5,60.5],3:[59.5,62.5],4:[63.5,65.5],5:[68.5,71.5],6:[80.5,83.5],7:[84.5,87.5],8:[253.5,256.5]},
     lines: [
-      { id: 1, audio: 'audio/d2_01.mp3', lv: 'N5', yg: '知ってる', tag: '물론 알지', jp: 'もちろん<ruby>知<rt>し</rt></ruby>ってるよ！', pron: '모치론 싯테루요!', ko: '물론 알지!', note: 'もちろん(물론) + 知ってる(알고 있어). 친구가 "누구 알아?" 하고 물을 때 바로 튀어나오는 초급 핵심 문장!' },
-      { id: 2, audio: 'audio/d2_02.mp3', lv: 'N5', yg: '初音ミク', tag: '자기소개', jp: 'えーっ！<ruby>初音<rt>はつね</rt></ruby>ミクです。', pron: '에엣! 하츠네 미쿠데스.', ko: '엣! 하츠네 미쿠입니다.', note: '자기소개의 기본형 「〜です」. 의외로 엉뚱하고 딱딱한 미쿠의 첫인사가 웃음 포인트예요!' },
-      { id: 3, audio: 'audio/d2_03.mp3', lv: 'N5', yg: '本物', tag: '本物', jp: 'おお、これが<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>初音<rt>はつね</rt></ruby>ミク！', pron: '오오, 코레가 혼모노노 하츠네 미쿠!', ko: '오오, 이게 진짜 하츠네 미쿠!', note: '本物(ほんもの) = 진짜, 실물. 반대말은 偽物(にせもの, 가짜)!' },
-      { id: 4, audio: 'audio/d2_04.mp3', lv: 'N4', yg: 'かたいね', tag: '말투', jp: 'なんかしゃべりがかたいね。', pron: '난카 샤베리가 카타이네.', ko: '왠지 말투가 딱딱하네.', note: 'しゃべり(말투·말솜씨) + かたい(딱딱하다/경직되다). なんか(왠지)는 회화에서 정말 많이 써요.' },
-      { id: 5, audio: 'audio/d2_05.mp3', lv: 'N4', yg: '頼むよ', tag: '부탁', jp: 'イメージで<ruby>頼<rt>たの</rt></ruby>むよ！', pron: '이메-지데 타노무요!', ko: '이미지에 맞게 부탁해!', note: '頼む(たのむ) = 부탁하다. 정중하게는 お願いします, 친한 사이엔 頼むよ!' },
-      { id: 6, audio: 'audio/d2_06.mp3', lv: 'N4', yg: '愛してる', tag: '반전', jp: '<ruby>愛<rt>あい</rt></ruby>してるぞ！', pron: '아이시테루조!', ko: '사랑한다!', note: 'ぞ는 거칠거나 남자다운 말끝. 귀여운 미쿠가 갑자기 ぞ를 써서 다들 빵 터지는 명대사예요.' },
-      { id: 7, audio: 'audio/d2_07.mp3', lv: 'N4', yg: '本当に', tag: '의심', jp: 'あれ、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>初音<rt>はつね</rt></ruby>ミクかね？', pron: '아레, 혼토-니 하츠네 미쿠카네?', ko: '어라, 정말 하츠네 미쿠 맞나?', note: '〜かね는 "~일까나?" 하고 고개를 갸웃거리며 묻는 자연스러운 말투예요.' },
-      { id: 8, audio: 'audio/d2_08.mp3', lv: 'N4', yg: 'めでたしめでたし', tag: '엔딩', jp: 'めでたし、めでたし！', pron: '메데타시, 메데타시!', ko: '해피엔딩, 해피엔딩!', note: '옛날이야기나 만화가 기분 좋게 끝날 때 항상 붙이는 마무리 관용구예요!' }
+      { id: 1, audio: 'audio/d2_01.mp3', lv: 'N5', yg: '知ってる', tag: '물론 알지', exprJa: 'もちろん知ってる', exprKo: '물론 알고 있어', jp: 'もちろん<ruby>知<rt>し</rt></ruby>ってるよ！', pron: '모치론 싯테루요!', ko: '물론 알지!', note: 'もちろん(물론) + 知ってる(알고 있어). 친구가 "누구 알아?" 하고 물을 때 바로 튀어나오는 초급 핵심 문장!' },
+      { id: 2, audio: 'audio/d2_02.mp3', lv: 'N5', yg: '初音ミク', tag: '자기소개', exprJa: '〜です', exprKo: '~입니다', jp: 'えーっ！<ruby>初音<rt>はつね</rt></ruby>ミクです。', pron: '에엣! 하츠네 미쿠데스.', ko: '엣! 하츠네 미쿠입니다.', note: '자기소개의 기본형 「〜です」. 의외로 엉뚱하고 딱딱한 미쿠의 첫인사가 웃음 포인트예요!' },
+      { id: 3, audio: 'audio/d2_03.mp3', lv: 'N5', yg: '本物', tag: '本物', exprJa: '本物', exprKo: '진짜·실물', jp: 'おお、これが<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>初音<rt>はつね</rt></ruby>ミク！', pron: '오오, 코레가 혼모노노 하츠네 미쿠!', ko: '오오, 이게 진짜 하츠네 미쿠!', note: '本物(ほんもの) = 진짜, 실물. 반대말은 偽物(にせもの, 가짜)!' },
+      { id: 4, audio: 'audio/d2_04.mp3', lv: 'N4', yg: 'かたいね', tag: '말투', exprJa: 'かたいね', exprKo: '딱딱하네', jp: 'なんかしゃべりがかたいね。', pron: '난카 샤베리가 카타이네.', ko: '왠지 말투가 딱딱하네.', note: 'しゃべり(말투·말솜씨) + かたい(딱딱하다/경직되다). なんか(왠지)는 회화에서 정말 많이 써요.' },
+      { id: 5, audio: 'audio/d2_05.mp3', lv: 'N4', yg: '頼むよ', tag: '부탁', exprJa: '頼むよ', exprKo: '부탁해!', jp: 'イメージで<ruby>頼<rt>たの</rt></ruby>むよ！', pron: '이메-지데 타노무요!', ko: '이미지에 맞게 부탁해!', note: '頼む(たのむ) = 부탁하다. 정중하게는 お願いします, 친한 사이엔 頼むよ!' },
+      { id: 6, audio: 'audio/d2_06.mp3', lv: 'N4', yg: '愛してる', tag: '반전', exprJa: '愛してるぞ', exprKo: '사랑한다!', jp: '<ruby>愛<rt>あい</rt></ruby>してるぞ！', pron: '아이시테루조!', ko: '사랑한다!', note: 'ぞ는 거칠거나 남자다운 말끝. 귀여운 미쿠가 갑자기 ぞ를 써서 다들 빵 터지는 명대사예요.' },
+      { id: 7, audio: 'audio/d2_07.mp3', lv: 'N4', yg: '本当に', tag: '의심', exprJa: '〜かね？', exprKo: '~일까나?', jp: 'あれ、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>初音<rt>はつね</rt></ruby>ミクかね？', pron: '아레, 혼토-니 하츠네 미쿠카네?', ko: '어라, 정말 하츠네 미쿠 맞나?', note: '〜かね는 "~일까나?" 하고 고개를 갸웃거리며 묻는 자연스러운 말투예요.' },
+      { id: 8, audio: 'audio/d2_08.mp3', lv: 'N4', yg: 'めでたしめでたし', tag: '엔딩', exprJa: 'めでたしめでたし', exprKo: '해피엔딩', jp: 'めでたし、めでたし！', pron: '메데타시, 메데타시!', ko: '해피엔딩, 해피엔딩!', note: '옛날이야기나 만화가 기분 좋게 끝날 때 항상 붙이는 마무리 관용구예요!' }
     ],
     quiz: [
       { q: '"もちろん知ってるよ！"의 뜻은?', opts: ['전혀 몰라!', '물론 알지!', '조금만 알아'], ans: 1, exp: 'もちろん = 물론! 知ってる = 알고 있어.' },
@@ -831,7 +834,6 @@ function updateYtScrollOffset(){
     const collapsed = card.classList.toggle("collapsed");
     btn.textContent = collapsed ? "펼치기 ▼" : "접기 ▲";
     btn.setAttribute("aria-expanded", String(!collapsed));
-    if (collapsed) { try { if (ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){} }
     updateYtScrollOffset();
   });
 })();
