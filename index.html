@@ -499,6 +499,9 @@ document.querySelectorAll('.tab').forEach(btn => {
     const t = btn.dataset.tab;
     document.getElementById('panelStudy').classList.toggle('hidden', t !== 'study');
     document.getElementById('panelQuiz').classList.toggle('hidden', t !== 'quiz');
+    try { if (typeof stopCardAudio === 'function') stopCardAudio(); } catch(e){}
+    try { if (typeof ytReady !== 'undefined' && ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
+    const _yc = document.getElementById('ytEmbedCard'); if (_yc) _yc.classList.toggle('hidden', t === 'quiz');
     document.getElementById('panelReview').classList.toggle('hidden', t !== 'review');
     if (t === 'quiz') renderQuiz();
   };
