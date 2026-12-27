@@ -391,13 +391,14 @@
   .lec-bx, .lec-exi, .lec-jp, .lec-box.tip { line-height:2.0 !important; }
   /* 미니 강의 오디오 컨트롤러 상단 고정 */
   .lec-player { position:-webkit-sticky; position:sticky; top:calc(var(--lecHdrH, 44px) - 14px); z-index:4; box-shadow:0 8px 14px rgba(0,0,0,.35); }
-  /* 문장 카드 헤더 4개 앱 통일 (1줄): #1 · 주요표현(일본어) · 난이도 칩 · 한글표현 */
-  .ch-top { display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; min-width:0; margin:0 0 8px; }
+  /* 문장 카드 헤더 4개 앱 통일 (좌우 풀폭 분리): 왼쪽 #1·주요표현(색깔 박스) ↔ 오른쪽 난이도 칩·한글표현 */
+  .ch-top { display:flex; align-items:center; justify-content:space-between; flex-wrap:wrap; gap:8px 12px; min-width:0; margin:0 0 15px; }
   .ch-main { display:flex; align-items:center; gap:8px; flex:0 1 auto; min-width:0; }
   .ch-no { flex:0 0 auto; font-family:'JetBrains Mono', monospace; font-size:12.5px; font-weight:800; line-height:1.45; color:var(--mint-bright); background:rgba(57,197,187,.14); border:1px solid rgba(57,197,187,.42); border-radius:999px; padding:1px 8px; }
-  .ch-expr { flex:0 1 auto; min-width:0; font-size:16.5px; font-weight:800; line-height:1.35; color:#FFFFFF; overflow-wrap:anywhere; }
+  .ch-expr { flex:0 1 auto; min-width:0; font-size:18px; font-weight:800; line-height:1.35; padding:4px 10px; border-radius:8px; color:#062022; background:#39C5BB; border:1.5px solid #5AD8CF; overflow-wrap:anywhere; }
+  .ch-meta { margin-left:auto; display:inline-flex; align-items:center; justify-content:flex-end; gap:8px; flex-wrap:wrap; min-width:0; }
   .ch-ko { flex:0 1 auto; min-width:0; font-size:12.5px; font-weight:600; line-height:1.45; color:var(--sub); overflow-wrap:anywhere; }
-  @media (max-width:360px) { .ch-expr { font-size:15.5px; } .ch-no { font-size:12px; padding:1px 7px; } }
+  @media (max-width:360px) { .ch-expr { font-size:16px; padding:3px 8px; } .ch-no { font-size:12px; padding:1px 7px; } }
 </style>
 </head>
 <body>
@@ -434,7 +435,7 @@
   </div>
 
   <div class="yt-embed-card" id="ytEmbedCard">
-  <div class="yt-head"><span class="yt-head-title">▶ 원본 영상 플레이어</span><button class="yt-fold-btn" id="ytFoldBtn" type="button" aria-expanded="true">컨트롤러 접기</button></div>
+  <div class="yt-head"><span class="yt-head-title">▶ 원본 영상 플레이어</span><button class="yt-fold-btn" id="ytFoldBtn" type="button" aria-expanded="true">컨트롤러 접기 ▲</button></div>
   <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
   <div class="yt-ctrl-row">
     <div class="yt-speeds" aria-label="영상 배속">
@@ -605,8 +606,10 @@ function cardHTML(l, forReview) {
           <span class="ch-no">#${l.id}</span>
           <span class="ch-expr">${l.exprJa || l.tag || ''}</span>
         </span>
-        <span class="lv-badge lv-${String(lv || '').trim().toLowerCase()}">${lv}</span>
-        <span class="ch-ko">${l.exprKo || ''}</span>
+        <span class="ch-meta">
+          <span class="lv-badge lv-${String(lv || '').trim().toLowerCase()}">${lv}</span>
+          <span class="ch-ko">${l.exprKo || ''}</span>
+        </span>
       </div>
       <div class="jp">${l.jp}</div>
       ${showPron ? `<div class="ko-pron">${l.pron}</div>` : ''}
@@ -833,7 +836,7 @@ function updateYtScrollOffset(){
   if (!card || !btn) return;
   btn.addEventListener("click", () => {
     const collapsed = card.classList.toggle("collapsed");
-    btn.textContent = collapsed ? "컨트롤러 표시" : "컨트롤러 접기";
+    btn.textContent = collapsed ? "컨트롤러 표시 ▼" : "컨트롤러 접기 ▲";
     btn.setAttribute("aria-expanded", String(!collapsed));
     updateYtScrollOffset();
   });
