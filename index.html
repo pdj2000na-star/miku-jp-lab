@@ -1063,7 +1063,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
   let lecAutoCloseTimer = null;
   function cancelLecAutoClose(){ if (lecAutoCloseTimer) { clearTimeout(lecAutoCloseTimer); lecAutoCloseTimer = null; } }
   function scheduleLecAutoClose(){ cancelLecAutoClose(); lecAutoCloseTimer = setTimeout(() => { if (modal.classList.contains("open") && lecA.ended) closeLec(); }, 3000); }
-  function syncLecHdrH(){ if (lecSheetEl && lecHdrEl) lecSheetEl.style.setProperty("--lecHdrH", Math.round(lecHdrEl.offsetHeight) + "px"); }
+  function syncLecHdrH(){ if (!modal || !modal.classList.contains("open")) return; if (lecSheetEl && lecHdrEl) lecSheetEl.style.setProperty("--lecHdrH", Math.round(lecHdrEl.offsetHeight) + "px"); }
   function closeLec(){
     cancelLecAutoClose();
     modal.classList.remove("open");
@@ -1102,7 +1102,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     if (openBtn) openBtn.classList.toggle("hidden", !ok);
     if (!ok) closeLec();
   }
-  if (openBtn) openBtn.addEventListener("click", () => { cancelLecAutoClose(); syncLecHdrH(); pauseOthers(); modal.classList.add("open"); update(); lecA.play().catch(()=>{}); });
+  if (openBtn) openBtn.addEventListener("click", () => { cancelLecAutoClose(); pauseOthers(); modal.classList.add("open"); syncLecHdrH(); update(); lecA.play().catch(()=>{}); });
   if (closeBtn) closeBtn.addEventListener("click", closeLec);
   modal.addEventListener("click", (e) => { if (e.target === modal) closeLec(); });
   document.querySelectorAll(".tab").forEach(tb => tb.addEventListener("click", () => { closeLec(); refreshLecBtn(); }));
