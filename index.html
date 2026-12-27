@@ -894,10 +894,10 @@ function stopYtLoopWatch() {
 
 function onYouTubeIframeAPIReady() {
   ytPlayer = new YT.Player("ytPlayer", {
-    videoId: "bDy4u3oB8cg",
+    videoId: "-KGYcemo15A",
     playerVars: { playsinline: 1, rel: 0, modestbranding: 1, start: 0 },
     events: {
-      onReady: () => { ytReady = true; },
+      onReady: () => { ytReady = true; try { const _d = MIKU_DAYS[currentMikuIdx]; if (_d && ytPlayer && ytPlayer.cueVideoById) ytPlayer.cueVideoById({ videoId: _d.videoId, startSeconds: ytActiveSeg ? ytActiveSeg[0] : 0 }); } catch(e){} },
       onStateChange: (ev) => {
         if (ev.data === 1) {
           stopCardAudio();
