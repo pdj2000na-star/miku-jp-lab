@@ -454,7 +454,7 @@
   </div>
 </div>
 <div id="panelStudy">
-    <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (3분 32초) ▶</button>
+    <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (3분 00초) ▶</button>
     <div class="controls-row">
       <button class="mini-btn" id="btnAll" type="button">▶ 전체 연속 듣기</button>
       <button class="mini-btn on" id="togPron" type="button">한글 발음 ON</button>
@@ -479,7 +479,8 @@
     <p>문장 카드 음성은 학습용 AI 음성으로 제작됐어요. 원본 영상은 위 플레이어에서 바로 재생할 수 있어요.</p>
     <div class="footer-yt-row">
       <a class="footer-yt-link hidden" id="src01" href="https://www.youtube.com/watch?v=-M4sAQYi6r4" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
-      <a class="footer-yt-link" id="src02" href="https://www.youtube.com/watch?v=bDy4u3oB8cg" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
+      <a class="footer-yt-link hidden" id="src02" href="https://www.youtube.com/watch?v=bDy4u3oB8cg" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
+      <a class="footer-yt-link" id="src03" href="https://www.youtube.com/watch?v=-KGYcemo15A" target="_blank" rel="noopener">이번 영상 유튜브에서 보기</a>
     </div>
   </div>
 </div>
@@ -487,14 +488,14 @@
 <audio id="player" preload="none"></audio>
 <script>
 const MIKU_D1_LINES = [
-  { id: 1, audio: 'audio/d1_01.mp3', lv: 'N4', yg: '窓を開けて', tag: '〜て 연결', exprJa: '〜て', exprKo: '~하고', jp: '<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて、<ruby>小<rt>ちい</rt></ruby>さく<ruby>呟<rt>つぶや</rt></ruby>いた', pron: '마도오 아케테, 치이사쿠 츠부야이타', ko: '창문을 열고 작게 중얼거렸어', note: '開ける(열다) → 開けて(열고). 동작 두 개를 순서대로 이을 때 쓰는 가장 기본적인 て형이에요.' },
-  { id: 2, audio: 'audio/d1_02.mp3', lv: 'N4', yg: '誰もいない', tag: '誰も〜ない', exprJa: '誰も〜ない', exprKo: '아무도 ~없다', jp: '<ruby>誰<rt>だれ</rt></ruby>もいない、<ruby>部屋<rt>へや</rt></ruby>で<ruby>一人<rt>ひとり</rt></ruby>', pron: '다레모 이나이, 헤야데 히토리', ko: '아무도 없는 방에서 혼자', note: '誰も + 부정형(いない) = "아무도 없다". 일상 회화에서 정말 자주 쓰이는 패턴이에요.' },
-  { id: 3, audio: 'audio/d1_03.mp3', lv: 'N4', yg: '朝が来た', tag: '〜が来た', exprJa: '〜が来た', exprKo: '~가 왔다', jp: '<ruby>朝<rt>あさ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たよ、<ruby>土砂降<rt>どしゃぶ</rt></ruby>りの<ruby>朝<rt>あさ</rt></ruby>が', pron: '아사가 키타요, 도샤부리노 아사가', ko: '아침이 왔어, 억수같이 쏟아지는 아침이', note: '土砂降り(どしゃぶり)는 비가 양동이로 붓듯 "억수같이 쏟아짐"을 뜻하는 재미있는 표현이에요.' },
-  { id: 4, audio: 'audio/d1_04.mp3', lv: 'N4', yg: '口癖になった', tag: '〜になった', exprJa: '〜になった', exprKo: '~이 되다', jp: 'もう<ruby>口癖<rt>くちぐせ</rt></ruby>になった「まぁいっか」', pron: '모- 쿠치구세니 낫타 "마아 잇카"', ko: '이제 말버릇이 돼 버린 "뭐 어때"', note: '口癖(말버릇) + になる(이 되다). "まぁいっか"는 친구 사이에서 가볍게 넘길 때 자주 써요.' },
+  { id: 1, audio: 'audio/d1_01.mp3', lv: 'N4', yg: 'て', tag: '〜て 연결', exprJa: '〜て', exprKo: '~하고', jp: '<ruby>窓<rt>まど</rt></ruby>を<ruby>開<rt>あ</rt></ruby>けて、<ruby>小<rt>ちい</rt></ruby>さく<ruby>呟<rt>つぶや</rt></ruby>いた', pron: '마도오 아케테, 치이사쿠 츠부야이타', ko: '창문을 열고 작게 중얼거렸어', note: '開ける(열다) → 開けて(열고). 동작 두 개를 순서대로 이을 때 쓰는 가장 기본적인 て형이에요.' },
+  { id: 2, audio: 'audio/d1_02.mp3', lv: 'N4', yg: '誰もない', tag: '誰も〜ない', exprJa: '誰も〜ない', exprKo: '아무도 ~없다', jp: '<ruby>誰<rt>だれ</rt></ruby>もいない、<ruby>部屋<rt>へや</rt></ruby>で<ruby>一人<rt>ひとり</rt></ruby>', pron: '다레모 이나이, 헤야데 히토리', ko: '아무도 없는 방에서 혼자', note: '誰も + 부정형(いない) = "아무도 없다". 일상 회화에서 정말 자주 쓰이는 패턴이에요.' },
+  { id: 3, audio: 'audio/d1_03.mp3', lv: 'N4', yg: 'が来た', tag: '〜が来た', exprJa: '〜が来た', exprKo: '~가 왔다', jp: '<ruby>朝<rt>あさ</rt></ruby>が<ruby>来<rt>き</rt></ruby>たよ、<ruby>土砂降<rt>どしゃぶ</rt></ruby>りの<ruby>朝<rt>あさ</rt></ruby>が', pron: '아사가 키타요, 도샤부리노 아사가', ko: '아침이 왔어, 억수같이 쏟아지는 아침이', note: '土砂降り(どしゃぶり)는 비가 양동이로 붓듯 "억수같이 쏟아짐"을 뜻하는 재미있는 표현이에요.' },
+  { id: 4, audio: 'audio/d1_04.mp3', lv: 'N4', yg: 'になった', tag: '〜になった', exprJa: '〜になった', exprKo: '~이 되다', jp: 'もう<ruby>口癖<rt>くちぐせ</rt></ruby>になった「まぁいっか」', pron: '모- 쿠치구세니 낫타 "마아 잇카"', ko: '이제 말버릇이 돼 버린 "뭐 어때"', note: '口癖(말버릇) + になる(이 되다). "まぁいっか"는 친구 사이에서 가볍게 넘길 때 자주 써요.' },
   { id: 5, audio: 'audio/d1_05.mp3', lv: 'N3', yg: '頭を過る', tag: '頭を過る', exprJa: '頭を過る', exprKo: '머리를 스치다', jp: '<ruby>昨日<rt>きのう</rt></ruby>の<ruby>言葉<rt>ことば</rt></ruby>が、ふと<ruby>頭<rt>あたま</rt></ruby>を<ruby>過<rt>よぎ</rt></ruby>る', pron: '키노-노 코토바가, 후토 아타마오 요기루', ko: '어제의 말이 문득 머리를 스쳐 가', note: 'ふと(문득), 頭を過る(머리를 스치다). 일기나 소설·가사에 자주 나오는 감성 표현이에요.' },
-  { id: 6, audio: 'audio/d1_06.mp3', lv: 'N4', yg: '会いたくない', tag: '〜たくない', exprJa: '〜たくない', exprKo: '~하고 싶지 않다', jp: '<ruby>誰<rt>だれ</rt></ruby>にも<ruby>会<rt>あ</rt></ruby>いたくないのですか', pron: '다레니모 아이타쿠나이노데스카', ko: '아무도 만나고 싶지 않은 건가요?', note: '会いたい(만나고 싶다)의 부정형 会いたくない(만나고 싶지 않다) + 〜のですか(〜인 건가요?).' },
+  { id: 6, audio: 'audio/d1_06.mp3', lv: 'N4', yg: 'たくない', tag: '〜たくない', exprJa: '〜たくない', exprKo: '~하고 싶지 않다', jp: '<ruby>誰<rt>だれ</rt></ruby>にも<ruby>会<rt>あ</rt></ruby>いたくないのですか', pron: '다레니모 아이타쿠나이노데스카', ko: '아무도 만나고 싶지 않은 건가요?', note: '会いたい(만나고 싶다)의 부정형 会いたくない(만나고 싶지 않다) + 〜のですか(〜인 건가요?).' },
   { id: 7, audio: 'audio/d1_07.mp3', lv: 'N5', yg: '本当ですか', tag: '本当ですか', exprJa: '本当ですか', exprKo: '정말인가요?', jp: 'それ<ruby>本当<rt>ほんとう</rt></ruby>ですか', pron: '소레 혼토-데스카', ko: '그거 정말인가요?', note: '짧지만 실전 활용도 100%! 반말로는 "それ本当？(소레 혼토?)"라고 해요.' },
-  { id: 8, audio: 'audio/d1_08.mp3', lv: 'N4', yg: '聞きたくなりました', tag: '〜たくなった', exprJa: '〜たくなった', exprKo: '~하고 싶어졌다', jp: '<ruby>少<rt>すこ</rt></ruby>し<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>きたくなりました', pron: '스코시 코에가 키키타쿠 나리마시타', ko: '조금 목소리가 듣고 싶어졌어요', note: '聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌습니다). 〜たくなる는 "〜하고 싶어지다"!' }
+  { id: 8, audio: 'audio/d1_08.mp3', lv: 'N4', yg: 'たくなった', tag: '〜たくなった', exprJa: '〜たくなった', exprKo: '~하고 싶어졌다', jp: '<ruby>少<rt>すこ</rt></ruby>し<ruby>声<rt>こえ</rt></ruby>が<ruby>聞<rt>き</rt></ruby>きたくなりました', pron: '스코시 코에가 키키타쿠 나리마시타', ko: '조금 목소리가 듣고 싶어졌어요', note: '聞きたい(듣고 싶다) → 聞きたくなりました(듣고 싶어졌습니다). 〜たくなる는 "〜하고 싶어지다"!' }
 ];
 
 const LINES = MIKU_D1_LINES.slice();
@@ -734,13 +735,13 @@ const MIKU_DAYS = [
     kDone: "miku_d2_done", kBm: "miku_d2_bm", kQuiz: "miku_d2_quiz",
     segs: {1:[43.5,47.5],2:[58.5,60.5],3:[59.5,62.5],4:[63.5,65.5],5:[68.5,71.5],6:[80.5,83.5],7:[84.5,87.5],8:[253.5,256.5]},
     lines: [
-      { id: 1, audio: 'audio/d2_01.mp3', lv: 'N5', yg: '知ってる', tag: '물론 알지', exprJa: 'もちろん知ってる', exprKo: '물론 알고 있어', jp: 'もちろん<ruby>知<rt>し</rt></ruby>ってるよ！', pron: '모치론 싯테루요!', ko: '물론 알지!', note: 'もちろん(물론) + 知ってる(알고 있어). 친구가 "누구 알아?" 하고 물을 때 바로 튀어나오는 초급 핵심 문장!' },
-      { id: 2, audio: 'audio/d2_02.mp3', lv: 'N5', yg: '初音ミク', tag: '자기소개', exprJa: '〜です', exprKo: '~입니다', jp: 'えーっ！<ruby>初音<rt>はつね</rt></ruby>ミクです。', pron: '에엣! 하츠네 미쿠데스.', ko: '엣! 하츠네 미쿠입니다.', note: '자기소개의 기본형 「〜です」. 의외로 엉뚱하고 딱딱한 미쿠의 첫인사가 웃음 포인트예요!' },
+      { id: 1, audio: 'audio/d2_01.mp3', lv: 'N5', yg: 'もちろん知ってる', tag: '물론 알지', exprJa: 'もちろん知ってる', exprKo: '물론 알고 있어', jp: 'もちろん<ruby>知<rt>し</rt></ruby>ってるよ！', pron: '모치론 싯테루요!', ko: '물론 알지!', note: 'もちろん(물론) + 知ってる(알고 있어). 친구가 "누구 알아?" 하고 물을 때 바로 튀어나오는 초급 핵심 문장!' },
+      { id: 2, audio: 'audio/d2_02.mp3', lv: 'N5', yg: 'です', tag: '자기소개', exprJa: '〜です', exprKo: '~입니다', jp: 'えーっ！<ruby>初音<rt>はつね</rt></ruby>ミクです。', pron: '에엣! 하츠네 미쿠데스.', ko: '엣! 하츠네 미쿠입니다.', note: '자기소개의 기본형 「〜です」. 의외로 엉뚱하고 딱딱한 미쿠의 첫인사가 웃음 포인트예요!' },
       { id: 3, audio: 'audio/d2_03.mp3', lv: 'N5', yg: '本物', tag: '本物', exprJa: '本物', exprKo: '진짜·실물', jp: 'おお、これが<ruby>本物<rt>ほんもの</rt></ruby>の<ruby>初音<rt>はつね</rt></ruby>ミク！', pron: '오오, 코레가 혼모노노 하츠네 미쿠!', ko: '오오, 이게 진짜 하츠네 미쿠!', note: '本物(ほんもの) = 진짜, 실물. 반대말은 偽物(にせもの, 가짜)!' },
       { id: 4, audio: 'audio/d2_04.mp3', lv: 'N4', yg: 'かたいね', tag: '말투', exprJa: 'かたいね', exprKo: '딱딱하네', jp: 'なんかしゃべりがかたいね。', pron: '난카 샤베리가 카타이네.', ko: '왠지 말투가 딱딱하네.', note: 'しゃべり(말투·말솜씨) + かたい(딱딱하다/경직되다). なんか(왠지)는 회화에서 정말 많이 써요.' },
       { id: 5, audio: 'audio/d2_05.mp3', lv: 'N4', yg: '頼むよ', tag: '부탁', exprJa: '頼むよ', exprKo: '부탁해!', jp: 'イメージで<ruby>頼<rt>たの</rt></ruby>むよ！', pron: '이메-지데 타노무요!', ko: '이미지에 맞게 부탁해!', note: '頼む(たのむ) = 부탁하다. 정중하게는 お願いします, 친한 사이엔 頼むよ!' },
-      { id: 6, audio: 'audio/d2_06.mp3', lv: 'N4', yg: '愛してる', tag: '반전', exprJa: '愛してるぞ', exprKo: '사랑한다!', jp: '<ruby>愛<rt>あい</rt></ruby>してるぞ！', pron: '아이시테루조!', ko: '사랑한다!', note: 'ぞ는 거칠거나 남자다운 말끝. 귀여운 미쿠가 갑자기 ぞ를 써서 다들 빵 터지는 명대사예요.' },
-      { id: 7, audio: 'audio/d2_07.mp3', lv: 'N4', yg: '本当に', tag: '의심', exprJa: '〜かね？', exprKo: '~일까나?', jp: 'あれ、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>初音<rt>はつね</rt></ruby>ミクかね？', pron: '아레, 혼토-니 하츠네 미쿠카네?', ko: '어라, 정말 하츠네 미쿠 맞나?', note: '〜かね는 "~일까나?" 하고 고개를 갸웃거리며 묻는 자연스러운 말투예요.' },
+      { id: 6, audio: 'audio/d2_06.mp3', lv: 'N4', yg: '愛してるぞ', tag: '반전', exprJa: '愛してるぞ', exprKo: '사랑한다!', jp: '<ruby>愛<rt>あい</rt></ruby>してるぞ！', pron: '아이시테루조!', ko: '사랑한다!', note: 'ぞ는 거칠거나 남자다운 말끝. 귀여운 미쿠가 갑자기 ぞ를 써서 다들 빵 터지는 명대사예요.' },
+      { id: 7, audio: 'audio/d2_07.mp3', lv: 'N4', yg: 'かね', tag: '의심', exprJa: '〜かね？', exprKo: '~일까나?', jp: 'あれ、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>初音<rt>はつね</rt></ruby>ミクかね？', pron: '아레, 혼토-니 하츠네 미쿠카네?', ko: '어라, 정말 하츠네 미쿠 맞나?', note: '〜かね는 "~일까나?" 하고 고개를 갸웃거리며 묻는 자연스러운 말투예요.' },
       { id: 8, audio: 'audio/d2_08.mp3', lv: 'N4', yg: 'めでたしめでたし', tag: '엔딩', exprJa: 'めでたしめでたし', exprKo: '해피엔딩', jp: 'めでたし、めでたし！', pron: '메데타시, 메데타시!', ko: '해피엔딩, 해피엔딩!', note: '옛날이야기나 만화가 기분 좋게 끝날 때 항상 붙이는 마무리 관용구예요!' }
     ],
     quiz: [
@@ -749,7 +750,8 @@ const MIKU_DAYS = [
       { q: '친근하게 "부탁해!"라고 말할 때는?', opts: ['頼むよ！', 'かたいね', 'お願いします'], ans: 0, exp: '頼む(たのむ) = 부탁하다.' },
       { q: '이야기가 기분 좋게 끝날 때 쓰는 말은?', opts: ['えーっ！', 'めでたし、めでたし！', 'あれ？'], ans: 1, exp: '동화·애니 단골 엔딩 멘트예요!' }
     ]
-  }
+  },
+  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ずっとアタシ)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 3 곡: <b>ずっとアタシ</b> · jon-YAKITORY feat. 初音ミク (39ch 공식)", "videoId": "-KGYcemo15A", "kDone": "miku_d3_done", "kBm": "miku_d3_bm", "kQuiz": "miku_d3_quiz", "segs": {"1": [0, 5], "2": [5, 10], "3": [15, 20], "4": [30, 40], "5": [40, 50], "6": [50, 56], "7": [127, 136], "8": [223, 228]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N4", "yg": "独り占め", "tag": "独り占め", "exprJa": "独り占め", "exprKo": "독차지", "jp": "<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>全部<rt>ぜんぶ</rt></ruby>アタシだけ スポットライト<ruby>独<rt>ひと</rt></ruby>り<ruby>占<rt>じ</rt></ruby>め", "pron": "젠부 젠부 아타시다케 스폿토라이토 히토리지메", "ko": "전부 전부 나뿐, 스포트라이트 독차지", "note": "<strong>独り占め(ひとりじめ)</strong> = 혼자 독차지함. 全部는 '전부', アタシ는 わたし의 거칠고 당당한 표기예요."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N3", "yg": "しなくても", "tag": "〜しなくても", "exprJa": "〜しなくても", "exprKo": "~하지 않아도", "jp": "そんな<ruby>意識<rt>いしき</rt></ruby>しなくても <ruby>愛<rt>あい</rt></ruby>されてるの", "pron": "손나 이시키 시나쿠테모 아이사레테루노", "ko": "그런 의식 안 해도 사랑받고 있는 거야", "note": "意識(いしき) = 의식, 신경 쓰는 마음. <strong>する → しない → しなくても</strong>('~하지 않아도'). 愛されてる는 愛されている의 회화 줄임이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "ちゃう", "tag": "〜ちゃう", "exprJa": "〜ちゃう", "exprKo": "~해 버리다", "jp": "<ruby>嫌<rt>いや</rt></ruby>んなっちゃう<ruby>様<rt>よう</rt></ruby>な<ruby>未来<rt>みらい</rt></ruby>は <ruby>置<rt>お</rt></ruby>いてきたよ", "pron": "이얀낫챠우 요-나 미라이와 오이테키타요", "ko": "진절머리 나는 그런 미래는 두고 왔어", "note": "嫌んなっちゃう = 嫌になる + 〜てしまう(축약 〜ちゃう). <strong>置いてきた</strong>는 '두고 왔다'. 様な(ような) = '~같은, ~인'."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N2", "yg": "取り繕う", "tag": "取り繕う", "exprJa": "取り繕う", "exprKo": "얼버무리다·수습하다", "jp": "ありえないと<ruby>笑<rt>わら</rt></ruby>われては <ruby>苦笑<rt>にがわら</rt></ruby>いで<ruby>取<rt>と</rt></ruby>り<ruby>繕<rt>つくろ</rt></ruby>った", "pron": "아리에나이토 와라와레테와 니가와라이데 토리츠쿠롯타", "ko": "'말도 안 돼'라고 비웃음당하면서도 쓴웃음으로 얼버무렸어", "note": "<strong>苦笑い(にがわらい)</strong> = 쓴웃음. <strong>取り繕う(とりつくろう)</strong> = 얼버무리다, 겉을 꾸며 대다. 笑われては는 笑われる(수동) + 〜ては('~하면서는')."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N3", "yg": "続ける", "tag": "〜続ける", "exprJa": "〜続ける", "exprKo": "계속 ~하다", "jp": "<ruby>選<rt>えら</rt></ruby>ばれたことだけはたまたまでも ひたすら<ruby>走<rt>はし</rt></ruby>り<ruby>続<rt>つづ</rt></ruby>けてた", "pron": "에라바레타 코토다케와 타마타마데모 히타스라 하시리츠즈케테타", "ko": "뽑힌 건 우연이라 해도, 그저 계속 달려왔어", "note": "<strong>たまたま</strong> = 우연히. <strong>ひたすら</strong> = 그저 한결같이. ます형 + 続ける = '계속 ~하다'."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "だって", "tag": "〜だって", "exprJa": "〜だって", "exprKo": "~이든·~라도", "jp": "どんな<ruby>事<rt>こと</rt></ruby>だって この<ruby>歌<rt>うた</rt></ruby>で<ruby>進<rt>すす</rt></ruby>む<ruby>未来<rt>みらい</rt></ruby>", "pron": "돈나 코토닷테 코노 우타데 스스무 미라이", "ko": "어떤 일이든 이 노래로 나아가는 미래", "note": "どんな + 名詞 + だって = '어떤 ~라도, 어떤 ~이든'. この歌で = '이 노래로'."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "悪気ない", "tag": "悪気ない", "exprJa": "悪気ない", "exprKo": "악의 없다", "jp": "<ruby>冷<rt>さ</rt></ruby>めた<ruby>心<rt>こころ</rt></ruby>にかけられた <ruby>悪気<rt>わるぎ</rt></ruby>ないだけの<ruby>言葉<rt>ことば</rt></ruby>だ", "pron": "사메타 코코로니 카케라레타 와루기 나이다케노 코토바다", "ko": "차가워진 마음에 걸린 건, 악의 없는 말뿐이야", "note": "<strong>悪気(わるぎ)</strong> = 나쁜 의도, 악의. <strong>かけられた</strong>는 かける의 수동형으로 '마음에 걸어졌다, 던져졌다'. 〜だけの = '~뿐인'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N5", "yg": "になる", "tag": "〜になる", "exprJa": "〜になる", "exprKo": "~이 되다", "jp": "どんな<ruby>今<rt>いま</rt></ruby>もきっといつか <ruby>最高<rt>さいこう</rt></ruby>になるの", "pron": "돈나 이마모 킷토 이츠카 사이코-니 나루노", "ko": "어떤 지금이라도 분명 언젠가 최고가 될 거야", "note": "<strong>どんな今も</strong> = 어떤 지금이라도. <strong>きっといつか</strong> = 틀림없이 언젠가. 〜になる = ~이 되다."}], "quiz": [{"q": "「そんな意識しなくても」の「しなくても」の意味は?", "opts": ["~하고 싶어서", "~하지 않아도", "~해야만", "~한 적이 있어서"], "ans": 1, "exp": "する → しない → しなくても = ~하지 않아도!"}, {"q": "「嫌んなっちゃう」の「〜ちゃう」は何のくだけた形?", "opts": ["〜てしまう", "〜ておく", "〜てみる", "〜ている"], "ans": 0, "exp": "〜ちゃう는 〜てしまう의 구어 축약형이에요."}, {"q": "「ひたすら走り続けてた」の「〜続ける」の意味は?", "opts": ["가끔 멈추다", "계속 ~하다", "다시 시작하다", "그만두다"], "ans": 1, "exp": "ます형 + 続ける = 계속 ~하다. 走り続ける = 계속 달리다."}, {"q": "「悪気ないだけの言葉だ」の「悪気」の意味は?", "opts": ["좋은 의도", "나쁜 의도·악의", "비밀", "약속"], "ans": 1, "exp": "悪気(わるぎ) = 나쁜 의도, 악의."}]}
 ];
 let currentMikuIdx = MIKU_DAYS.length - 1;
 const mikuSelect = document.getElementById("daySelect");
@@ -768,9 +770,10 @@ function applyMikuDay(idx) {
   const mp = document.getElementById("dayMetaPill");
   if (mp) mp.textContent = d.metaPill || (mikuKindOf(d) + " · " + d.lines.length + "문장");
   const sub = document.querySelector(".sub"); if (sub) sub.innerHTML = d.sub;
-  const l1 = document.getElementById("src01"), l2 = document.getElementById("src02");
+  const l1 = document.getElementById("src01"), l2 = document.getElementById("src02"), l3 = document.getElementById("src03");
   if (l1) l1.classList.toggle("hidden", d.key !== "d1");
   if (l2) l2.classList.toggle("hidden", d.key !== "d2");
+  if (l3) l3.classList.toggle("hidden", d.key !== "d3");
   LINES.length = 0; d.lines.forEach(x => LINES.push(x));
   QUIZ.length = 0; d.quiz.forEach(x => QUIZ.push(x));
   doneSet = new Set(JSON.parse(localStorage.getItem(d.kDone) || '[]'));
@@ -816,7 +819,7 @@ let ytReady = false;
 var ytLoopOn = true;
 var ytActiveSeg = null;
 let ytLoopTimer = null;
-window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {1:[43.5,47.5],2:[58.5,60.5],3:[59.5,62.5],4:[63.5,65.5],5:[68.5,71.5],6:[80.5,83.5],7:[84.5,87.5],8:[253.5,256.5]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [0,5],"2": [5,10],"3": [15,20],"4": [30,40],"5": [40,50],"6": [50,56],"7": [127,136],"8": [223,228]};
 
 function stopCardAudio() {
   try { if (typeof audio !== 'undefined' && audio) audio.pause(); if (typeof seqQueue !== 'undefined') seqQueue = []; } catch (e) {}
@@ -975,18 +978,18 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
     : "🔁 선택 문장 구간 반복 OFF";
 });
 </script>
-<div class="lec-modal" id="lecModal" role="dialog" aria-modal="true" aria-label="DAY 2 원포인트 미니 강의">
+<div class="lec-modal" id="lecModal" role="dialog" aria-modal="true" aria-label="DAY 3 원포인트 미니 강의">
   <div class="lec-sheet" id="lecSheet">
     <div class="lec-hdr">
-      <b>🎓 DAY 2 원포인트 미니 강의</b>
+      <b>🎓 DAY 3 원포인트 미니 강의</b>
       <button class="lec-close" id="lecCloseBtn" type="button">닫기 ✕</button>
     </div>
     <div class="lec-player">
       <div class="lec-ptop">
         <button class="lec-play" id="lecPlayBtn" type="button">▶</button>
         <div style="flex:1;min-width:0">
-          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3분 32초)</div>
-          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:32</span></div>
+          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (3:00)</div>
+          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">3:00</span></div>
         </div>
       </div>
       <div class="lec-bar-wrap" id="lecBarWrap"><div class="lec-bar-bg"><div class="lec-bar-fill" id="lecBarFill"></div></div></div>
@@ -1000,49 +1003,49 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       </div>
       <div class="lec-secs">
         <button class="lec-sbtn on" data-lecjump="0" type="button">인트로</button>
-        <button class="lec-sbtn" data-lecjump="1" type="button">① 〜てる</button>
-        <button class="lec-sbtn" data-lecjump="2" type="button">② ね·かね</button>
-        <button class="lec-sbtn" data-lecjump="3" type="button">③ 頼むよ</button>
+        <button class="lec-sbtn" data-lecjump="1" type="button">① 〜しなくても</button>
+        <button class="lec-sbtn" data-lecjump="2" type="button">② 〜ちゃう</button>
+        <button class="lec-sbtn" data-lecjump="3" type="button">③ 〜続ける</button>
       </div>
     </div>
     <div class="lec-cards">
       <div class="lec-card" id="lecCard1">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 1 · #1</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
-        <div class="lec-jp">もちろん<ruby>知<rt>し</rt></ruby><span class="lec-hl">ってるよ！<svg class="lec-mark" viewBox="0 0 140 12" preserveAspectRatio="none"><path d="M2,8 Q46,2 92,7 T138,5"/></svg></span></div>
-        <div class="lec-ko">물론 알고 있어!</div>
-        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx">동사 <b>て형 + いる</b>는 실제 회화에서 <b>てる</b>로 줄여 말해요. <b><ruby>知<rt>し</rt></ruby>っている → <ruby>知<rt>し</rt></ruby>ってる</b>, <b>している → してる</b>, <b><ruby>見<rt>み</rt></ruby>ている → <ruby>見<rt>み</rt></ruby>てる</b>! 노래 가사에 <b>「<ruby>愛<rt>あい</rt></ruby>してる」</b>가 자주 나오는 이유도 이 줄임말 덕분이에요.</div></div>
-        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b><ruby>知<rt>し</rt></ruby>ってる？</b><span>알고 있어?</span></div><div class="lec-exi"><b><ruby>見<rt>み</rt></ruby>てる</b><span>보고 있어</span></div><div class="lec-exi"><b><ruby>食<rt>た</rt></ruby>べてる</b><span>먹고 있어</span></div></div>
+        <div class="lec-head"><span class="lec-badge">POINT 1 · #2</span><button class="lec-jump" data-lecjump="1" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-jp">そんな<ruby>意識<rt>いしき</rt></ruby><span class="lec-hl">しなくても<svg class="lec-mark" viewBox="0 0 120 12" preserveAspectRatio="none"><path d="M2,8 Q40,2 78,7 T118,5"/></svg></span> <ruby>愛<rt>あい</rt></ruby>されてるの</div>
+        <div class="lec-ko">그런 의식 안 해도 사랑받고 있어</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx">동사 부정형 + <b>なくても</b> = “~하지 않아도”. <b>する → しない → しなくても</b>. <b><ruby>愛<rt>あい</rt></ruby>されてる</b>는 <ruby>愛<rt>あい</rt></ruby>されている의 줄임(수동 〜される + ている)!</div></div>
+        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>そんなに<ruby>頑張<rt>がんば</rt></ruby>らなくても<ruby>大丈夫<rt>だいじょうぶ</rt></ruby></b><span>그렇게 애쓰지 않아도 괜찮아</span></div><div class="lec-exi"><b><ruby>言<rt>い</rt></ruby>わなくても<ruby>分<rt>わ</rt></ruby>かるよ</b><span>말 안 해도 알아</span></div></div>
       </div>
       <div class="lec-card" id="lecCard2">
         <div class="lec-star">★</div>
-        <div class="lec-head"><span class="lec-badge">POINT 2 · #4</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
-        <div class="lec-jp">なんかしゃべりが<span class="lec-hl">かたいね<svg class="lec-mark" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2,8 Q32,2 62,7 T98,5"/></svg></span>。</div>
-        <div class="lec-ko">왠지 말투가 딱딱하네.</div>
-        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx">문장 끝 <b>ね</b>는 상대에게 “그렇지?” 하고 <b>공감을 구하는</b> 말투예요. <b>かね</b>는 “~일까나?” 하고 <b>고개를 갸웃하며 묻는</b> 살짝 어른스러운 말투예요(<b>あれ、<ruby>本当<rt>ほんとう</rt></ruby>に<ruby>初音<rt>はつね</rt></ruby>ミクかね？</b>).</div></div>
-        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>これでいいね？</b><span>이걸로 괜찮지?</span></div><div class="lec-exi"><b><ruby>本当<rt>ほんとう</rt></ruby>かね？</b><span>정말일까나?</span></div><div class="lec-exi"><b><ruby>大丈夫<rt>だいじょうぶ</rt></ruby>かね？</b><span>괜찮을까나?</span></div></div>
+        <div class="lec-head"><span class="lec-badge">POINT 2 · #3</span><button class="lec-jump" data-lecjump="2" type="button">이 부분 듣기 ▶</button></div>
+        <div class="lec-jp"><ruby>嫌<rt>いや</rt></ruby>んなっ<span class="lec-hl">ちゃう<svg class="lec-mark" viewBox="0 0 80 12" preserveAspectRatio="none"><path d="M2,8 Q26,2 50,7 T78,5"/></svg></span><ruby>様<rt>よう</rt></ruby>な<ruby>未来<rt>みらい</rt></ruby>は <ruby>置<rt>お</rt></ruby>いてきたよ</div>
+        <div class="lec-ko">진절머리 나는 그런 미래는 두고 왔어</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b>〜ちゃう</b>는 <b>〜てしまう</b>의 구어 축약형 = “아예 ~해 버리다”. <b><ruby>食<rt>た</rt></ruby>べちゃう</b>(먹어 버리다), <b><ruby>忘<rt>わす</rt></ruby>れちゃった</b>(잊어 버렸어). <b><br></b></div></div>
+        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b><ruby>宿題<rt>しゅくだい</rt></ruby><ruby>忘<rt>わす</rt></ruby>れちゃった</b><span>숙제 깜빡했어</span></div><div class="lec-exi"><b>もう<ruby>寝<rt>ね</rt></ruby>ちゃおう</b><span>이제 자 버리자</span></div></div>
       </div>
       <div class="lec-card" id="lecCard3">
         <div class="lec-star">★</div>
         <div class="lec-head"><span class="lec-badge">POINT 3 · #5</span><button class="lec-jump" data-lecjump="3" type="button">이 부분 듣기 ▶</button></div>
-        <div class="lec-jp">イメージで<span class="lec-hl"><ruby>頼<rt>たの</rt></ruby>むよ！<svg class="lec-mark" viewBox="0 0 100 12" preserveAspectRatio="none"><path d="M2,8 Q32,2 62,7 T98,5"/></svg></span></div>
-        <div class="lec-ko">이미지에 맞게 부탁해!</div>
-        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx"><b><ruby>頼<rt>たの</rt></ruby>む</b>는 “부탁하다”. 정중하게는 <b>お<ruby>願<rt>ねが</rt></ruby>いします</b>, 친한 사이에서는 <b><ruby>頼<rt>たの</rt></ruby>むよ！</b>예요. 앞에 <b>イメージで</b>를 붙이면 “그 이미지대로 부탁해!”라는 뜻이 돼요.</div></div>
-        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b><ruby>頼<rt>たの</rt></ruby>むよ！</b><span>부탁해!</span></div><div class="lec-exi"><b>めでたし、めでたし！</b><span>해피엔딩, 해피엔딩!</span></div></div>
+        <div class="lec-jp">ひたすら<ruby>走<rt>はし</rt></ruby>り<span class="lec-hl"><ruby>続<rt>つづ</rt></ruby>けてた<svg class="lec-mark" viewBox="0 0 110 12" preserveAspectRatio="none"><path d="M2,8 Q36,2 70,7 T108,5"/></svg></span></div>
+        <div class="lec-ko">그저 계속 달려왔어</div>
+        <div class="lec-box tip"><div class="lec-bt">✏️ 선생님 핵심 팁</div><div class="lec-bx">ます형 + <b><ruby>続<rt>つづ</rt></ruby>ける</b> = “계속 ~하다”. <b><ruby>走<rt>はし</rt></ruby>り<ruby>続<rt>つづ</rt></ruby>ける</b>(계속 달리다), <b><ruby>歌<rt>うた</rt></ruby>い<ruby>続<rt>つづ</rt></ruby>ける</b>(계속 노래하다). <b>ひたすら</b> = 그저 한결같이.</div></div>
+        <div class="lec-box ex"><div class="lec-bt">🧩 응용 예문</div><div class="lec-exi"><b>ずっと<ruby>歌<rt>うた</rt></ruby>い<ruby>続<rt>つづ</rt></ruby>けてね</b><span>계속 노래해 줘</span></div><div class="lec-exi"><b><ruby>信<rt>しん</rt></ruby>じ<ruby>続<rt>つづ</rt></ruby>けるよ</b><span>계속 믿을게</span></div></div>
       </div>
     </div>
   </div>
 </div>
-<audio id="lecAudio" src="audio/d2-lecture.mp3" preload="metadata"></audio>
+<audio id="lecAudio" src="audio/d3-lecture.mp3" preload="metadata"></audio>
 <script>
 (function(){
   const SECS = [
     { idx: 0, start: 0.0, label: "인트로 · 오늘의 핵심 3가지" },
-    { idx: 1, start: 27.32, exAt: 68.10, label: "① 〜てる (もちろん知ってるよ！)" },
-    { idx: 2, start: 85.45, exAt: 132.36, label: "② ね / かね (かたいね・かね？)" },
-    { idx: 3, start: 152.44, exAt: 192.89, label: "③ イメージで頼むよ！" }
+    { idx: 1, start: 19.63, exAt: 60.15, label: "① 〜しなくても (~하지 않아도)" },
+    { idx: 2, start: 76.14, exAt: 111.74, label: "② 〜ちゃう (~해 버리다)" },
+    { idx: 3, start: 125.76, exAt: 161.97, label: "③ ひたすら〜続ける (계속 ~하다)" }
   ];
-  const TOTAL = 212.68;
+  const TOTAL = 180.42;
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
   const closeBtn = document.getElementById("lecCloseBtn");
@@ -1102,7 +1105,7 @@ document.getElementById("ytLoopSeg").addEventListener("click", () => {
       if (act.idx >= 1 && cards[act.idx]) cards[act.idx].scrollIntoView({ behavior: "smooth", block: "nearest" });
     }
   }
-  function isLatestDay(){ return typeof MIKU_DAYS !== "undefined" && !!MIKU_DAYS[currentMikuIdx] && MIKU_DAYS[currentMikuIdx].key === "d2"; }
+  function isLatestDay(){ return typeof MIKU_DAYS !== "undefined" && !!MIKU_DAYS[currentMikuIdx] && MIKU_DAYS[currentMikuIdx].key === "d3"; }
   function refreshLecBtn(){
     const ok = isLatestDay();
     if (openBtn) openBtn.classList.toggle("hidden", !ok);
