@@ -391,6 +391,8 @@
   .yt-sync-adj-btn { flex:0 1 auto; min-height:28px; padding:0 7px; border-radius:8px; border:1px solid rgba(57,197,187,.45); background:#182336; color:#E5F7F5; font-size:11px; font-weight:800; font-family:inherit; cursor:pointer; white-space:nowrap; }
   .yt-sync-adj-btn:active { transform:scale(.96); }
   .yt-sync-adj-btn.reset { border-color:rgba(248,113,113,.6); background:rgba(248,113,113,.12); color:#FCA5A5; }
+  .yt-sync-adj-btn.copy { border-color:rgba(57,197,187,.65); background:rgba(57,197,187,.16); color:#9BF5EE; }
+  .yt-sync-adj-btn.copy.copied { border-color:#22c55e; background:rgba(34,197,94,.22); color:#86EFAC; }
   .rev-head { margin:10px 2px 8px; font-size:13px; font-weight:800; color:#E5F7F5; }
   /* #14 싱크 문장 강조 + 자동 스크롤 여백 */
   .card { scroll-margin-top: var(--yt-scroll-off, 300px); }
@@ -483,6 +485,7 @@
         <button class="yt-sync-adj-btn" type="button" data-syncadj="end-">끝 -0.5</button>
         <button class="yt-sync-adj-btn" type="button" data-syncadj="end+">끝 +0.5</button>
         <button class="yt-sync-adj-btn reset" type="button" data-syncadj="reset">초기화</button>
+        <button class="yt-sync-adj-btn copy" id="ytSyncCopyBtn" type="button" aria-label="현재 회차 전체 싱크 복사">📋 싱크 복사</button>
       </div>
     </div>
   </div>
@@ -946,6 +949,59 @@ function syncAdjInit(){
 document.querySelectorAll("[data-syncadj]").forEach(function(btn){
   btn.addEventListener("click", function(){ syncAdjApply(btn.dataset.syncadj); });
 });
+
+/* 📋 싱크 복사: 현재 회차 전체 문장의 최종 [start, end] 싱크를 한 줄 JSON으로 클립보드에 복사 */
+function syncAdjCopyToClipboard(text, btn){
+  var orig = btn.dataset.origLabel || btn.textContent;
+  btn.dataset.origLabel = orig;
+  function show(){
+    btn.textContent = "복사됨!";
+    btn.classList.add("copied");
+    if (btn._copyTimer) clearTimeout(btn._copyTimer);
+    btn._copyTimer = setTimeout(function(){ btn.textContent = orig; btn.classList.remove("copied"); }, 1800);
+  }
+  function fallback(){
+    var ok = false;
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed"; ta.style.top = "0"; ta.style.left = "-9999px"; ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.focus(); ta.select();
+      try { ok = document.execCommand("copy"); } catch(e){ ok = false; }
+      document.body.removeChild(ta);
+    } catch(e){ ok = false; }
+    if (ok) show(); else window.prompt("아래 텍스트를 복사하세요", text);
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    try { navigator.clipboard.writeText(text).then(show, fallback); return; } catch(e){}
+  }
+  fallback();
+}
+function syncAdjCopyEp(){
+  var d = syncAdjCurDay();
+  if (!d) return null;
+  var epAdj = syncAdjFor(d.key) || {};
+  var segs = {}, adjusted = [];
+  (d.lines || []).forEach(function(l){
+    var key = String(l.id);
+    var base = (d.segs && d.segs[key]) ? d.segs[key] : ((d.segs && d.segs[l.id]) ? d.segs[l.id] : null);
+    var cur = Array.isArray(epAdj[key]) ? epAdj[key] : base;
+    if (!cur) return;
+    segs[key] = [Number(cur[0]), Number(cur[1])];
+    if (Array.isArray(epAdj[key])) adjusted.push(key);
+  });
+  return JSON.stringify({ app: "miku", ep: d.label, epKey: d.key, videoId: d.videoId, segs: segs, adjusted: adjusted });
+}
+(function(){
+  var btn = document.getElementById("ytSyncCopyBtn");
+  if (!btn) return;
+  btn.addEventListener("click", function(){
+    var text = syncAdjCopyEp();
+    if (text) syncAdjCopyToClipboard(text, btn);
+  });
+})();
 
 
 function stopCardAudio() {
