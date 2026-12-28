@@ -861,6 +861,7 @@ const mikuNext = document.getElementById("btnNextDay");
 function applyMikuDay(idx) {
   currentMikuIdx = Math.max(0, Math.min(MIKU_DAYS.length - 1, idx));
   const d = MIKU_DAYS[currentMikuIdx];
+  { const _ts = document.querySelector('.tab[data-tab="study"]'); if (_ts) _ts.textContent = d.lines.length + "문장 학습"; }
   const _actTab = document.querySelector(".tab.active");
   if (_actTab && _actTab.dataset.tab !== "study") { const _st = document.querySelector(".tab[data-tab=\"study\"]"); if (_st) _st.click(); }
   try { if (typeof stopCardAudio === "function") stopCardAudio(); } catch(e){}
