@@ -408,6 +408,17 @@
   .yt-speed-val { min-width:27px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#E5F7F5; font-variant-numeric:tabular-nums; line-height:1; }
   .yt-play-btn { flex:1 1 auto; min-width:54px; padding:0 6px; background:#DC2626; border-color:#DC2626; color:#FFFFFF; font-size:10.5px; }
   .yt-play-btn.is-playing { background:#991B1B; border-color:#991B1B; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
+
+  /* === 컨트롤러 폭 재조정 v4 (2026-12-28): 재생 54px 고정 + 속도 −/+ 28px 이상 확대 === */
+  .yt-speedgrp { flex:1 1 84px; min-width:84px; max-width:160px; }
+  .yt-speed-btn { flex:1 1 0; width:auto; min-width:28px; }
+  .yt-speed-val { flex:0 0 26px; min-width:26px; }
+  .yt-play-btn { flex:0 0 54px; width:54px; min-width:54px; max-width:54px; padding:0 2px; }
+  @media (max-width: 380px) {
+    .yt-slim-row { gap:2px; }
+    .yt-pill-btn { padding:0 2px; }
+    .yt-embed-card { padding-left:8px; padding-right:8px; }
+  }
   .yt-sync-toggle.active { background:#39C5BB; border-color:#39C5BB; color:#062022; }
   .yt-sync-adj { display:flex; flex-direction:column; gap:4px; width:100%; min-width:0; padding:5px 6px; border-radius:8px; border:1px dashed rgba(57,197,187,.35); background:#141f30; box-sizing:border-box; }
   .yt-sync-adj[hidden] { display:none !important; }
@@ -493,7 +504,7 @@
   <div class="yt-frame-wrap"><div id="ytPlayer"></div></div>
   <div class="yt-ctrl-row">
     <div class="yt-slim-row">
-      <button class="yt-pill-btn yt-loop-btn active" id="ytLoopSeg" type="button" aria-pressed="true">반복ON</button>
+      <button class="yt-pill-btn yt-loop-btn active" id="ytLoopSeg" type="button" aria-pressed="true">반복</button>
       <div class="yt-speedgrp" aria-label="영상 배속">
         <button class="yt-speed-btn" id="ytSpeedMinus" type="button" aria-label="배속 낮추기">−</button>
         <span class="yt-speed-val" id="ytSpeedVal">1.0x</span>
@@ -787,7 +798,7 @@ const MIKU_DAYS = [
     sub: "노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 1 곡: <b>ハロ／ハワユ (Hello / How are you)</b> · ナノウ feat. 初音ミク",
     videoId: "-M4sAQYi6r4",
     kDone: "miku_d1_done", kBm: "miku_d1_bm", kQuiz: "miku_d1_quiz",
-    segs: {1:[13.7,18],2:[17.7,23.2],3:[23.7,29.2],4:[76.7,79],5:[78.7,82.2],6:[120.7,124],7:[123.7,126.2],8:[130.7,135.2]},
+    segs: {"1": [13.7, 18], "2": [19.2, 23.2], "3": [23.7, 29.2], "4": [76.2, 79], "5": [78.7, 82.2], "6": [121.7, 124.5], "7": [124.2, 126.2], "8": [131.7, 134.7]},
     lines: MIKU_D1_LINES,
     quiz: MIKU_D1_QUIZ
   },
@@ -800,7 +811,7 @@ const MIKU_DAYS = [
     sub: "노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 2 애니: <b>あはれ！名作くん 63話「初音ミク」</b> · Eテレ 공식",
     videoId: "bDy4u3oB8cg",
     kDone: "miku_d2_done", kBm: "miku_d2_bm", kQuiz: "miku_d2_quiz",
-    segs: {1:[44.7,47.2],2:[58.7,60.5],3:[59.7,63.2],4:[63.7,67.2],5:[68.7,72],6:[71.7,74.2],7:[84.7,88.2],8:[173.7,176.2]},
+    segs: {"1": [44.7, 47.2], "2": [58.2, 60.5], "3": [59.7, 62.7], "4": [64.2, 65.7], "5": [69.2, 71.5], "6": [81.7, 83.7], "7": [84.7, 88.2], "8": [173.7, 176.2]},
     lines: [
       { id: 1, audio: 'audio/d2_01.mp3', lv: 'N5', yg: 'もちろん知ってる', tag: '물론 알지', exprJa: 'もちろん知ってる', exprKo: '물론 알고 있어', jp: 'もちろん<ruby>知<rt>し</rt></ruby>ってるよ！', pron: '모치론 싯테루요!', ko: '물론 알지!', note: 'もちろん(물론) + 知ってる(알고 있어). 친구가 "누구 알아?" 하고 물을 때 바로 튀어나오는 초급 핵심 문장!' },
       { id: 2, audio: 'audio/d2_02.mp3', lv: 'N5', yg: 'です', tag: '자기소개', exprJa: '〜です', exprKo: '~입니다', jp: 'えーっ！<ruby>初音<rt>はつね</rt></ruby>ミクです。', pron: '에엣! 하츠네 미쿠데스.', ko: '엣! 하츠네 미쿠입니다.', note: '자기소개의 기본형 「〜です」. 의외로 엉뚱하고 딱딱한 미쿠의 첫인사가 웃음 포인트예요!' },
@@ -818,7 +829,7 @@ const MIKU_DAYS = [
       { q: '이야기가 기분 좋게 끝날 때 쓰는 말은?', opts: ['えーっ！', 'めでたし、めでたし！', 'あれ？'], ans: 1, exp: '동화·애니 단골 엔딩 멘트예요!' }
     ]
   },
-  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ずっとアタシ)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 3 곡: <b>ずっとアタシ</b> · jon-YAKITORY feat. 初音ミク (39ch 공식)", "videoId": "-KGYcemo15A", "kDone": "miku_d3_done", "kBm": "miku_d3_bm", "kQuiz": "miku_d3_quiz", "segs": {"1": [0,5], "2": [4.7,10.2], "3": [14.7,20.2], "4": [29.7,40], "5": [39.7,50.2], "6": [50.7,56.2], "7": [86.7,97.2], "8": [142.7,148.2]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N4", "yg": "独り占め", "tag": "独り占め", "exprJa": "独り占め", "exprKo": "독차지", "jp": "<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>全部<rt>ぜんぶ</rt></ruby>アタシだけ スポットライト<ruby>独<rt>ひと</rt></ruby>り<ruby>占<rt>じ</rt></ruby>め", "pron": "젠부 젠부 아타시다케 스폿토라이토 히토리지메", "ko": "전부 전부 나뿐, 스포트라이트 독차지", "note": "<strong>独り占め(ひとりじめ)</strong> = 혼자 독차지함. 全部는 '전부', アタシ는 わたし의 거칠고 당당한 표기예요."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N3", "yg": "しなくても", "tag": "〜しなくても", "exprJa": "〜しなくても", "exprKo": "~하지 않아도", "jp": "そんな<ruby>意識<rt>いしき</rt></ruby>しなくても <ruby>愛<rt>あい</rt></ruby>されてるの", "pron": "손나 이시키 시나쿠테모 아이사레테루노", "ko": "그런 의식 안 해도 사랑받고 있는 거야", "note": "意識(いしき) = 의식, 신경 쓰는 마음. <strong>する → しない → しなくても</strong>('~하지 않아도'). 愛されてる는 愛されている의 회화 줄임이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "ちゃう", "tag": "〜ちゃう", "exprJa": "〜ちゃう", "exprKo": "~해 버리다", "jp": "<ruby>嫌<rt>いや</rt></ruby>んなっちゃう<ruby>様<rt>よう</rt></ruby>な<ruby>未来<rt>みらい</rt></ruby>は <ruby>置<rt>お</rt></ruby>いてきたよ", "pron": "이얀낫챠우 요-나 미라이와 오이테키타요", "ko": "진절머리 나는 그런 미래는 두고 왔어", "note": "嫌んなっちゃう = 嫌になる + 〜てしまう(축약 〜ちゃう). <strong>置いてきた</strong>는 '두고 왔다'. 様な(ような) = '~같은, ~인'."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N2", "yg": "取り繕う", "tag": "取り繕う", "exprJa": "取り繕う", "exprKo": "얼버무리다·수습하다", "jp": "ありえないと<ruby>笑<rt>わら</rt></ruby>われては <ruby>苦笑<rt>にがわら</rt></ruby>いで<ruby>取<rt>と</rt></ruby>り<ruby>繕<rt>つくろ</rt></ruby>った", "pron": "아리에나이토 와라와레테와 니가와라이데 토리츠쿠롯타", "ko": "'말도 안 돼'라고 비웃음당하면서도 쓴웃음으로 얼버무렸어", "note": "<strong>苦笑い(にがわらい)</strong> = 쓴웃음. <strong>取り繕う(とりつくろう)</strong> = 얼버무리다, 겉을 꾸며 대다. 笑われては는 笑われる(수동) + 〜ては('~하면서는')."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N3", "yg": "続ける", "tag": "〜続ける", "exprJa": "〜続ける", "exprKo": "계속 ~하다", "jp": "<ruby>選<rt>えら</rt></ruby>ばれたことだけはたまたまでも ひたすら<ruby>走<rt>はし</rt></ruby>り<ruby>続<rt>つづ</rt></ruby>けてた", "pron": "에라바레타 코토다케와 타마타마데모 히타스라 하시리츠즈케테타", "ko": "뽑힌 건 우연이라 해도, 그저 계속 달려왔어", "note": "<strong>たまたま</strong> = 우연히. <strong>ひたすら</strong> = 그저 한결같이. ます형 + 続ける = '계속 ~하다'."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "だって", "tag": "〜だって", "exprJa": "〜だって", "exprKo": "~이든·~라도", "jp": "どんな<ruby>事<rt>こと</rt></ruby>だって この<ruby>歌<rt>うた</rt></ruby>で<ruby>進<rt>すす</rt></ruby>む<ruby>未来<rt>みらい</rt></ruby>", "pron": "돈나 코토닷테 코노 우타데 스스무 미라이", "ko": "어떤 일이든 이 노래로 나아가는 미래", "note": "どんな + 名詞 + だって = '어떤 ~라도, 어떤 ~이든'. この歌で = '이 노래로'."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "悪気ない", "tag": "悪気ない", "exprJa": "悪気ない", "exprKo": "악의 없다", "jp": "<ruby>冷<rt>さ</rt></ruby>めた<ruby>心<rt>こころ</rt></ruby>にかけられた <ruby>悪気<rt>わるぎ</rt></ruby>ないだけの<ruby>言葉<rt>ことば</rt></ruby>だ", "pron": "사메타 코코로니 카케라레타 와루기 나이다케노 코토바다", "ko": "차가워진 마음에 걸린 건, 악의 없는 말뿐이야", "note": "<strong>悪気(わるぎ)</strong> = 나쁜 의도, 악의. <strong>かけられた</strong>는 かける의 수동형으로 '마음에 걸어졌다, 던져졌다'. 〜だけの = '~뿐인'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N5", "yg": "になる", "tag": "〜になる", "exprJa": "〜になる", "exprKo": "~이 되다", "jp": "どんな<ruby>今<rt>いま</rt></ruby>もきっといつか <ruby>最高<rt>さいこう</rt></ruby>になるの", "pron": "돈나 이마모 킷토 이츠카 사이코-니 나루노", "ko": "어떤 지금이라도 분명 언젠가 최고가 될 거야", "note": "<strong>どんな今も</strong> = 어떤 지금이라도. <strong>きっといつか</strong> = 틀림없이 언젠가. 〜になる = ~이 되다."}], "quiz": [{"q": "「そんな意識しなくても」の「しなくても」の意味は?", "opts": ["~하고 싶어서", "~하지 않아도", "~해야만", "~한 적이 있어서"], "ans": 1, "exp": "する → しない → しなくても = ~하지 않아도!"}, {"q": "「嫌んなっちゃう」の「〜ちゃう」は何のくだけた形?", "opts": ["〜てしまう", "〜ておく", "〜てみる", "〜ている"], "ans": 0, "exp": "〜ちゃう는 〜てしまう의 구어 축약형이에요."}, {"q": "「ひたすら走り続けてた」の「〜続ける」の意味は?", "opts": ["가끔 멈추다", "계속 ~하다", "다시 시작하다", "그만두다"], "ans": 1, "exp": "ます형 + 続ける = 계속 ~하다. 走り続ける = 계속 달리다."}, {"q": "「悪気ないだけの言葉だ」の「悪気」の意味は?", "opts": ["좋은 의도", "나쁜 의도·악의", "비밀", "약속"], "ans": 1, "exp": "悪気(わるぎ) = 나쁜 의도, 악의."}]}
+  {"key": "d3", "kind": "원곡 가사", "metaPill": "원곡 가사 1:1 · 8문장", "label": "DAY 03 · 노래 (ずっとアタシ)", "badge": "♪ DAY 03 · SONG 편", "sub": "노래 하루 · 공식 미니 애니 하루! 번갈아 배우는 중학생 초급 8문장<br>DAY 3 곡: <b>ずっとアタシ</b> · jon-YAKITORY feat. 初音ミク (39ch 공식)", "videoId": "-KGYcemo15A", "kDone": "miku_d3_done", "kBm": "miku_d3_bm", "kQuiz": "miku_d3_quiz", "segs": {"1": [0, 5], "2": [4.7, 9.7], "3": [14.7, 20.2], "4": [29.7, 40], "5": [39.7, 50.2], "6": [50.7, 56.2], "7": [86.7, 97.2], "8": [142.7, 148.2]}, "lines": [{"id": 1, "audio": "audio/d3_01.mp3", "lv": "N4", "yg": "独り占め", "tag": "独り占め", "exprJa": "独り占め", "exprKo": "독차지", "jp": "<ruby>全部<rt>ぜんぶ</rt></ruby><ruby>全部<rt>ぜんぶ</rt></ruby>アタシだけ スポットライト<ruby>独<rt>ひと</rt></ruby>り<ruby>占<rt>じ</rt></ruby>め", "pron": "젠부 젠부 아타시다케 스폿토라이토 히토리지메", "ko": "전부 전부 나뿐, 스포트라이트 독차지", "note": "<strong>独り占め(ひとりじめ)</strong> = 혼자 독차지함. 全部는 '전부', アタシ는 わたし의 거칠고 당당한 표기예요."}, {"id": 2, "audio": "audio/d3_02.mp3", "lv": "N3", "yg": "しなくても", "tag": "〜しなくても", "exprJa": "〜しなくても", "exprKo": "~하지 않아도", "jp": "そんな<ruby>意識<rt>いしき</rt></ruby>しなくても <ruby>愛<rt>あい</rt></ruby>されてるの", "pron": "손나 이시키 시나쿠테모 아이사레테루노", "ko": "그런 의식 안 해도 사랑받고 있는 거야", "note": "意識(いしき) = 의식, 신경 쓰는 마음. <strong>する → しない → しなくても</strong>('~하지 않아도'). 愛されてる는 愛されている의 회화 줄임이에요."}, {"id": 3, "audio": "audio/d3_03.mp3", "lv": "N3", "yg": "ちゃう", "tag": "〜ちゃう", "exprJa": "〜ちゃう", "exprKo": "~해 버리다", "jp": "<ruby>嫌<rt>いや</rt></ruby>んなっちゃう<ruby>様<rt>よう</rt></ruby>な<ruby>未来<rt>みらい</rt></ruby>は <ruby>置<rt>お</rt></ruby>いてきたよ", "pron": "이얀낫챠우 요-나 미라이와 오이테키타요", "ko": "진절머리 나는 그런 미래는 두고 왔어", "note": "嫌んなっちゃう = 嫌になる + 〜てしまう(축약 〜ちゃう). <strong>置いてきた</strong>는 '두고 왔다'. 様な(ような) = '~같은, ~인'."}, {"id": 4, "audio": "audio/d3_04.mp3", "lv": "N2", "yg": "取り繕う", "tag": "取り繕う", "exprJa": "取り繕う", "exprKo": "얼버무리다·수습하다", "jp": "ありえないと<ruby>笑<rt>わら</rt></ruby>われては <ruby>苦笑<rt>にがわら</rt></ruby>いで<ruby>取<rt>と</rt></ruby>り<ruby>繕<rt>つくろ</rt></ruby>った", "pron": "아리에나이토 와라와레테와 니가와라이데 토리츠쿠롯타", "ko": "'말도 안 돼'라고 비웃음당하면서도 쓴웃음으로 얼버무렸어", "note": "<strong>苦笑い(にがわらい)</strong> = 쓴웃음. <strong>取り繕う(とりつくろう)</strong> = 얼버무리다, 겉을 꾸며 대다. 笑われては는 笑われる(수동) + 〜ては('~하면서는')."}, {"id": 5, "audio": "audio/d3_05.mp3", "lv": "N3", "yg": "続ける", "tag": "〜続ける", "exprJa": "〜続ける", "exprKo": "계속 ~하다", "jp": "<ruby>選<rt>えら</rt></ruby>ばれたことだけはたまたまでも ひたすら<ruby>走<rt>はし</rt></ruby>り<ruby>続<rt>つづ</rt></ruby>けてた", "pron": "에라바레타 코토다케와 타마타마데모 히타스라 하시리츠즈케테타", "ko": "뽑힌 건 우연이라 해도, 그저 계속 달려왔어", "note": "<strong>たまたま</strong> = 우연히. <strong>ひたすら</strong> = 그저 한결같이. ます형 + 続ける = '계속 ~하다'."}, {"id": 6, "audio": "audio/d3_06.mp3", "lv": "N3", "yg": "だって", "tag": "〜だって", "exprJa": "〜だって", "exprKo": "~이든·~라도", "jp": "どんな<ruby>事<rt>こと</rt></ruby>だって この<ruby>歌<rt>うた</rt></ruby>で<ruby>進<rt>すす</rt></ruby>む<ruby>未来<rt>みらい</rt></ruby>", "pron": "돈나 코토닷테 코노 우타데 스스무 미라이", "ko": "어떤 일이든 이 노래로 나아가는 미래", "note": "どんな + 名詞 + だって = '어떤 ~라도, 어떤 ~이든'. この歌で = '이 노래로'."}, {"id": 7, "audio": "audio/d3_07.mp3", "lv": "N2", "yg": "悪気ない", "tag": "悪気ない", "exprJa": "悪気ない", "exprKo": "악의 없다", "jp": "<ruby>冷<rt>さ</rt></ruby>めた<ruby>心<rt>こころ</rt></ruby>にかけられた <ruby>悪気<rt>わるぎ</rt></ruby>ないだけの<ruby>言葉<rt>ことば</rt></ruby>だ", "pron": "사메타 코코로니 카케라레타 와루기 나이다케노 코토바다", "ko": "차가워진 마음에 걸린 건, 악의 없는 말뿐이야", "note": "<strong>悪気(わるぎ)</strong> = 나쁜 의도, 악의. <strong>かけられた</strong>는 かける의 수동형으로 '마음에 걸어졌다, 던져졌다'. 〜だけの = '~뿐인'."}, {"id": 8, "audio": "audio/d3_08.mp3", "lv": "N5", "yg": "になる", "tag": "〜になる", "exprJa": "〜になる", "exprKo": "~이 되다", "jp": "どんな<ruby>今<rt>いま</rt></ruby>もきっといつか <ruby>最高<rt>さいこう</rt></ruby>になるの", "pron": "돈나 이마모 킷토 이츠카 사이코-니 나루노", "ko": "어떤 지금이라도 분명 언젠가 최고가 될 거야", "note": "<strong>どんな今も</strong> = 어떤 지금이라도. <strong>きっといつか</strong> = 틀림없이 언젠가. 〜になる = ~이 되다."}], "quiz": [{"q": "「そんな意識しなくても」の「しなくても」の意味は?", "opts": ["~하고 싶어서", "~하지 않아도", "~해야만", "~한 적이 있어서"], "ans": 1, "exp": "する → しない → しなくても = ~하지 않아도!"}, {"q": "「嫌んなっちゃう」の「〜ちゃう」は何のくだけた形?", "opts": ["〜てしまう", "〜ておく", "〜てみる", "〜ている"], "ans": 0, "exp": "〜ちゃう는 〜てしまう의 구어 축약형이에요."}, {"q": "「ひたすら走り続けてた」の「〜続ける」の意味は?", "opts": ["가끔 멈추다", "계속 ~하다", "다시 시작하다", "그만두다"], "ans": 1, "exp": "ます형 + 続ける = 계속 ~하다. 走り続ける = 계속 달리다."}, {"q": "「悪気ないだけの言葉だ」の「悪気」の意味は?", "opts": ["좋은 의도", "나쁜 의도·악의", "비밀", "약속"], "ans": 1, "exp": "悪気(わるぎ) = 나쁜 의도, 악의."}]}
 ];
 let currentMikuIdx = MIKU_DAYS.length - 1;
 const mikuSelect = document.getElementById("daySelect");
@@ -886,7 +897,7 @@ let ytReady = false;
 var ytLoopOn = true;
 var ytActiveSeg = null;
 let ytLoopTimer = null;
-window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [0,5], "2": [4.7,10.2], "3": [14.7,20.2], "4": [29.7,40], "5": [39.7,50.2], "6": [50.7,56.2], "7": [86.7,97.2], "8": [142.7,148.2]};
+window.YT_SEGS = window.YT_SEGS || {}; var YT_SEGS = {"1": [0, 5], "2": [4.7, 9.7], "3": [14.7, 20.2], "4": [29.7, 40], "5": [39.7, 50.2], "6": [50.7, 56.2], "7": [86.7, 97.2], "8": [142.7, 148.2]};
 
 /* === 싱크 미세조정 미니 UI (별도 localStorage 키, 기존 학습 기록 키는 건드리지 않음) === */
 var SYNC_ADJ_KEY = "miku_sync_adj_v1";
@@ -1145,7 +1156,7 @@ function ytUpdateLoopBtn(){
   if (!lb) return;
   lb.classList.toggle("active", !!ytLoopOn);
   lb.setAttribute("aria-pressed", String(!!ytLoopOn));
-  lb.textContent = ytLoopOn ? "반복ON" : "반복";
+  lb.textContent = "반복";
 }
 function ytSpeedApply(){
   var lbl = document.getElementById("ytSpeedVal");
