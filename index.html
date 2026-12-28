@@ -382,7 +382,9 @@
   .yt-fold-btn { border:1px solid rgba(57,197,187,.5); background:#182336; color:#E5F7F5; border-radius:999px; padding:4px 11px; font-size:11.5px; font-weight:800; cursor:pointer; font-family:inherit; white-space:nowrap; }
   .yt-embed-card.collapsed .yt-ctrl-row { display:none !important; }
 
-  /* === 초슬림 1줄 컨트롤러 v3 (사용자 확정안) === */
+  /* === 초슬림 1줄 컨트롤러 v6 (2026-12-28): 100% 풀폭 flex 비율 재조정 ===
+     비율(합 10): 반복 1.15 / 속도 3.22(내부 −·+ 반씩, 1.0x 30px) / 2초뒤 1.02 / 재생 2.59 / 2초앞 1.02 / 싱크 1.00
+     v5 대비 412px 실측: 반복 +4%p · 재생 −20% · 속도 −/+ 각 +4.8px · 2초·싱크 유지, 양끝 여백 0px */
   .yt-ctrl-row { display:flex; flex-direction:column; gap:5px; margin-top:8px; min-width:0; }
   .yt-slim-row { display:flex; align-items:center; gap:3px; width:100%; min-width:0; flex-wrap:nowrap; }
   @media (max-width: 349px) { .yt-slim-row { flex-wrap:wrap; } }
@@ -397,25 +399,21 @@
   .yt-ic { width:12px; height:12px; flex:0 0 12px; display:block; }
   .yt-loop-btn.active { background:#FEE2E2; border-color:#DC2626; color:#B91C1C; }
   .yt-speedgrp {
-    display:inline-flex; align-items:stretch; height:26px; flex:0 0 auto; min-width:0;
+    display:inline-flex; align-items:stretch; height:26px; flex:3.22 1 0; min-width:0; max-width:none;
     border:1px solid rgba(57,197,187,.45); background:#182336; border-radius:8px; overflow:hidden; box-sizing:border-box;
   }
   .yt-speed-btn {
-    width:16px; height:100%; border:0; background:transparent; color:#E5F7F5;
+    flex:1 1 0; width:auto; min-width:0; height:100%; border:0; background:transparent; color:#E5F7F5;
     font-size:12px; font-weight:800; line-height:1; padding:0; cursor:pointer; font-family:inherit;
   }
   .yt-speed-btn:active { background:rgba(128,128,128,.22); }
-  .yt-speed-val { min-width:27px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#E5F7F5; font-variant-numeric:tabular-nums; line-height:1; }
-  .yt-play-btn { flex:1 1 auto; min-width:54px; padding:0 6px; background:#DC2626; border-color:#DC2626; color:#FFFFFF; font-size:10.5px; }
+  .yt-speed-val { flex:0 0 30px; min-width:30px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#E5F7F5; font-variant-numeric:tabular-nums; line-height:1; }
+  .yt-play-btn { flex:2.59 1 0; width:auto; min-width:0; max-width:none; padding:0 6px; background:#DC2626; border-color:#DC2626; color:#FFFFFF; font-size:10.5px; }
   .yt-play-btn.is-playing { background:#991B1B; border-color:#991B1B; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
-
-  /* === 컨트롤러 폭 재조정 v5 (2026-12-28): 속도 −/+ 26px 고정 + 배속표시 30px + 재생 버튼만 남는 폭 흡수(최대 110px) === */
-  .yt-speedgrp { flex:0 0 auto; min-width:0; max-width:none; }
-  .yt-speed-btn { flex:0 0 26px; width:26px; min-width:26px; }
-  .yt-speed-val { flex:0 0 30px; min-width:30px; }
-  .yt-play-btn { flex:1 1 54px; width:auto; min-width:54px; max-width:110px; padding:0 6px; }
+  #ytLoopSeg { flex:1.15 1 0; min-width:0; }
+  #ytBack2, #ytFwd2 { flex:1.02 1 0; min-width:0; }
+  #ytSyncToggle { flex:1.00 1 0; min-width:0; }
   @media (max-width: 380px) {
-    .yt-slim-row { gap:2px; }
     .yt-pill-btn { padding:0 2px; }
     .yt-embed-card { padding-left:8px; padding-right:8px; }
   }
