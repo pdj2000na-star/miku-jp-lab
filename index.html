@@ -409,11 +409,11 @@
   .yt-play-btn { flex:1 1 auto; min-width:54px; padding:0 6px; background:#DC2626; border-color:#DC2626; color:#FFFFFF; font-size:10.5px; }
   .yt-play-btn.is-playing { background:#991B1B; border-color:#991B1B; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
 
-  /* === 컨트롤러 폭 재조정 v4 (2026-12-28): 재생 54px 고정 + 속도 −/+ 28px 이상 확대 === */
-  .yt-speedgrp { flex:1 1 84px; min-width:84px; max-width:160px; }
-  .yt-speed-btn { flex:1 1 0; width:auto; min-width:28px; }
-  .yt-speed-val { flex:0 0 26px; min-width:26px; }
-  .yt-play-btn { flex:0 0 54px; width:54px; min-width:54px; max-width:54px; padding:0 2px; }
+  /* === 컨트롤러 폭 재조정 v5 (2026-12-28): 속도 −/+ 26px 고정 + 배속표시 30px + 재생 버튼만 남는 폭 흡수(최대 110px) === */
+  .yt-speedgrp { flex:0 0 auto; min-width:0; max-width:none; }
+  .yt-speed-btn { flex:0 0 26px; width:26px; min-width:26px; }
+  .yt-speed-val { flex:0 0 30px; min-width:30px; }
+  .yt-play-btn { flex:1 1 54px; width:auto; min-width:54px; max-width:110px; padding:0 6px; }
   @media (max-width: 380px) {
     .yt-slim-row { gap:2px; }
     .yt-pill-btn { padding:0 2px; }
@@ -596,6 +596,20 @@ let playingId = null, seqQueue = [];
 let allPlaying = false;
 const audio = document.getElementById('player');
 
+/* 개별 문장 카드 듣기 종료(ended) → 원본 YouTube 이어 재생 예약 플래그 (전체 듣기·정지·탭 전환·강의·수동 재생 시 취소) */
+var ytResumeAfterCardKey = null;
+function cancelYtResumeAfterCard(){ ytResumeAfterCardKey = null; }
+function ytResumeAfterCard(){
+  var key = ytResumeAfterCardKey;
+  ytResumeAfterCardKey = null;
+  if (!key) return false;
+  if (typeof ytReady === "undefined" || !ytReady || typeof ytPlayer === "undefined" || !ytPlayer) return false;
+  var seg = (typeof YT_SEGS !== "undefined") ? YT_SEGS[key] : null;
+  if (!seg) return false;
+  try { ytPlayer.seekTo(seg[0], true); ytPlayer.playVideo(); return true; } catch(e) { return false; }
+}
+
+
 function save() {
   const ks = window.__mikuSaveKeys || [K_DONE, K_BM, K_QUIZ];
   localStorage.setItem(ks[0], JSON.stringify([...doneSet]));
@@ -651,6 +665,7 @@ function renderProgress() {
 function playLine(line, rate = 1.0, keepQueue = false) {
   if (!keepQueue && typeof syncYtToKey === 'function' && line) syncYtToKey(line.id);
   if (!keepQueue) { seqQueue = []; resetAllBtn(); }
+  ytResumeAfterCardKey = keepQueue ? null : (line ? line.id : null);
   playingId = line.id;
   audio.src = line.audio;
   audio.playbackRate = rate;
@@ -663,9 +678,12 @@ audio.addEventListener('ended', () => {
     const next = seqQueue.shift();
     setTimeout(() => playLine(next, 1.0, true), 380);
   } else {
+    const wasAll = allPlaying;
     playingId = null;
     resetAllBtn();
     renderCards();
+    if (wasAll) { cancelYtResumeAfterCard(); }
+    else { ytResumeAfterCard(); }
   }
 });
 
@@ -741,6 +759,7 @@ function resetAllBtn(){
 }
 document.getElementById('btnAll').onclick = () => {
   const b = document.getElementById('btnAll');
+  cancelYtResumeAfterCard();
   if (allPlaying) {
     seqQueue = [];
     try { audio.pause(); } catch(e){}
@@ -1041,6 +1060,7 @@ function syncAdjCopyEp(){
 
 
 function stopCardAudio() {
+  try { if (typeof cancelYtResumeAfterCard === 'function') cancelYtResumeAfterCard(); } catch (e) {}
   try { if (typeof audio !== 'undefined' && audio) audio.pause(); if (typeof seqQueue !== 'undefined') seqQueue = []; } catch (e) {}
   try { if (typeof playingId !== 'undefined') playingId = null; } catch (e) {}
   try { if (typeof resetAllBtn === 'function') resetAllBtn(); } catch (e) {}
