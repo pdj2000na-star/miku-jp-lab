@@ -770,6 +770,7 @@ document.getElementById('btnAll').onclick = () => {
   }
   allPlaying = true;
   if (b) b.textContent = '■ 정지';
+  try { if (typeof ytReady !== 'undefined' && ytReady && ytPlayer && ytPlayer.pauseVideo) ytPlayer.pauseVideo(); } catch(e){}
   seqQueue = LINES.slice(1);
   playLine(LINES[0], 1.0, true);
 };
