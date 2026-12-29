@@ -407,6 +407,8 @@
     font-size:12px; font-weight:800; line-height:1; padding:0; cursor:pointer; font-family:inherit;
   }
   .yt-speed-btn:active { background:rgba(128,128,128,.22); }
+  .yt-speed-btn:disabled { opacity:.45; cursor:default; }
+  .yt-speed-btn:disabled:active { background:transparent; }
   .yt-speed-val { flex:0 0 30px; min-width:30px; display:inline-flex; align-items:center; justify-content:center; font-size:10px; font-weight:800; color:#E5F7F5; font-variant-numeric:tabular-nums; line-height:1; }
   .yt-play-btn { flex:2.59 1 0; width:auto; min-width:0; max-width:none; padding:0 6px; background:#DC2626; border-color:#DC2626; color:#FFFFFF; font-size:10.5px; }
   .yt-play-btn.is-playing { background:#991B1B; border-color:#991B1B; box-shadow:inset 0 0 0 1.5px rgba(255,255,255,.6); }
@@ -528,7 +530,7 @@
   </div>
 </div>
 <div id="panelStudy">
-    <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (4분 12초) ▶</button>
+    <button class="lec-open-btn hidden" id="lecOpenBtn" type="button">🎓 원포인트 미니 강의 열기 (4분 00초) ▶</button>
     <div class="controls-row">
       <button class="mini-btn" id="btnAll" type="button">▶ 전체 연속 듣기</button>
       <button class="mini-btn on" id="togPron" type="button">한글 발음 ON</button>
@@ -1186,6 +1188,11 @@ function ytUpdateLoopBtn(){
 function ytSpeedApply(){
   var lbl = document.getElementById("ytSpeedVal");
   if (lbl) lbl.textContent = YT_SPEED_LABELS[ytSpeedIdx];
+  var sm = document.getElementById("ytSpeedMinus");
+  var sp = document.getElementById("ytSpeedPlus");
+  var atMin = ytSpeedIdx <= 0, atMax = ytSpeedIdx >= YT_SPEEDS.length - 1;
+  if (sm) { sm.disabled = atMin; sm.setAttribute("aria-disabled", String(atMin)); }
+  if (sp) { sp.disabled = atMax; sp.setAttribute("aria-disabled", String(atMax)); }
   if (ytReady && ytPlayer && ytPlayer.setPlaybackRate) { try { ytPlayer.setPlaybackRate(YT_SPEEDS[ytSpeedIdx]); } catch (e) {} }
 }
 function ytRenderPlayBtn(playing){
@@ -1209,10 +1216,11 @@ function ytSyncPaneSet(open){
   var sm = document.getElementById("ytSpeedMinus");
   var sp = document.getElementById("ytSpeedPlus");
   var st = document.getElementById("ytSyncToggle");
-  if (sm) sm.addEventListener("click", function(){ ytSpeedIdx = (ytSpeedIdx + YT_SPEEDS.length - 1) % YT_SPEEDS.length; ytSpeedApply(); });
-  if (sp) sp.addEventListener("click", function(){ ytSpeedIdx = (ytSpeedIdx + 1) % YT_SPEEDS.length; ytSpeedApply(); });
+  if (sm) sm.addEventListener("click", function(){ if (ytSpeedIdx > 0) { ytSpeedIdx -= 1; ytSpeedApply(); } });
+  if (sp) sp.addEventListener("click", function(){ if (ytSpeedIdx < YT_SPEEDS.length - 1) { ytSpeedIdx += 1; ytSpeedApply(); } });
   if (st) st.addEventListener("click", function(){ var b = document.getElementById("ytSyncAdj"); ytSyncPaneSet(!!(b && b.hidden)); });
   ytUpdateLoopBtn();
+  ytSpeedApply();
 })();
 
 document.getElementById("ytBack2").addEventListener("click", () => {
@@ -1266,8 +1274,8 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
       <div class="lec-ptop">
         <button class="lec-play" id="lecPlayBtn" type="button">▶</button>
         <div style="flex:1;min-width:0">
-          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (4:12)</div>
-          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">4:12</span></div>
+          <div class="lec-now" id="lecNow">재생을 눌러 시작해 보세요 (4:00)</div>
+          <div class="lec-time"><span id="lecCur">0:00</span> / <span id="lecTot">4:00</span></div>
         </div>
       </div>
       <div class="lec-bar-wrap" id="lecBarWrap"><div class="lec-bar-bg"><div class="lec-bar-fill" id="lecBarFill"></div></div></div>
@@ -1320,11 +1328,11 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
 (function(){
   const SECS = [
     { idx: 0, start: 0.0, label: "인트로 · 오늘의 핵심 3가지" },
-    { idx: 1, start: 32.21, exAt: 90.2, label: "① 楽しみだけど緊張するな (〜けど)" },
-    { idx: 2, start: 111.84, exAt: 160.74, label: "② お腹空いちゃうもんね (〜ちゃう)" },
-    { idx: 3, start: 182.98, exAt: 233.97, label: "③ 気になってたんだよね (〜ていた)" }
+    { idx: 1, start: 30.27, exAt: 81.44, label: "① 楽しみだけど緊張するな (〜けど)" },
+    { idx: 2, start: 105.7, exAt: 153.03, label: "② お腹空いちゃうもんね (〜ちゃう)" },
+    { idx: 3, start: 172.17, exAt: 219.16, label: "③ 気になってたんだよね (〜ていた)" }
   ];
-  const TOTAL = 251.65;
+  const TOTAL = 240.18;
   const modal = document.getElementById("lecModal");
   const openBtn = document.getElementById("lecOpenBtn");
   const closeBtn = document.getElementById("lecCloseBtn");
