@@ -1387,7 +1387,7 @@ if (typeof ytUpdateLoopBtn === "function") ytUpdateLoopBtn();
     for (const s of SECS) if (t >= s.start) act = s;
     nowEl.textContent = act.label;
     sbtns.forEach(b => b.classList.toggle("on", Number(b.dataset.lecjump) === act.idx));
-    for (let i=1; i<=3; i++){
+    for (let i=1; i<cards.length; i++){
       const c = cards[i], s = SECS[i];
       c.classList.toggle("active", act.idx === i);
       c.classList.toggle("s1", t >= s.start + 0.3);
